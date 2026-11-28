@@ -352,6 +352,10 @@
           <button type="submit" class="bouton bouton--nuit champ--large">Réserver mes billets</button>
           <p class="billets__note champ--large">Démonstration : ce formulaire n'envoie rien et aucun paiement n'est demandé.</p>
         </form>
+
+        <!-- Message de confirmation, affiché par le script ci-dessous après l'envoi.
+             aria-live="polite" : un lecteur d'écran l'annonce dès qu'il apparaît. -->
+        <p class="confirmation-envoi" id="confirmation-billets" role="status" aria-live="polite" tabindex="-1" hidden></p>
       </div>
     </section>
 
@@ -423,6 +427,34 @@
       </a>
     </div>
   </footer>
+
+  <!-- Démonstration : le formulaire de billetterie n'envoie rien et ne demande aucun paiement.
+       On empêche l'envoi réel, on vérifie que le pass et l'e-mail sont renseignés, puis on
+       affiche un message de confirmation dans la page, sans la recharger. -->
+  <script>
+    (function () {
+      var formulaire = document.querySelector('#billets .formulaire');
+      var confirmation = document.getElementById('confirmation-billets');
+      if (!formulaire || !confirmation) return;
+
+      formulaire.addEventListener('submit', function (evenement) {
+        evenement.preventDefault();
+
+        // Le pass (bouton radio) et l'e-mail sont marqués "required" en HTML :
+        // checkValidity() les vérifie tous, reportValidity() montre le message du navigateur.
+        if (!formulaire.checkValidity()) {
+          formulaire.reportValidity();
+          return;
+        }
+
+        confirmation.textContent = 'Merci, vos billets sont réservés. (Démonstration : aucun paiement, rien n\'est envoyé.)';
+        confirmation.hidden = false;
+        // "hidden" seul ne suffit pas : .formulaire impose "display: grid" dans le CSS.
+        formulaire.style.display = 'none';
+        confirmation.focus();
+      });
+    })();
+  </script>
 
 </body>
 </html>

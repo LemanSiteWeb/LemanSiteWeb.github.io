@@ -248,6 +248,10 @@
           </div>
           <button type="submit" class="bouton bouton--clair champ--large">Envoyer la demande</button>
         </form>
+
+        <!-- Message de confirmation, affiché par le script ci-dessous après l'envoi.
+             aria-live="polite" : un lecteur d'écran l'annonce dès qu'il apparaît. -->
+        <p class="confirmation-envoi" id="confirmation-reservation" role="status" aria-live="polite" tabindex="-1" hidden></p>
       </div>
     </section>
 
@@ -272,6 +276,37 @@
       </a>
     </div>
   </footer>
+
+  <!-- Démonstration : le formulaire de réservation n'envoie rien.
+       On empêche l'envoi réel, on vérifie le nom et l'e-mail, puis on affiche
+       un message de confirmation dans la page, sans la recharger. -->
+  <script>
+    (function () {
+      var formulaire = document.querySelector('#reserver .formulaire');
+      var confirmation = document.getElementById('confirmation-reservation');
+      if (!formulaire || !confirmation) return;
+
+      formulaire.addEventListener('submit', function (evenement) {
+        evenement.preventDefault();
+
+        // Les champs obligatoires (nom, e-mail, date) sont marqués "required" en HTML :
+        // checkValidity() les vérifie tous, reportValidity() montre le message du navigateur.
+        if (!formulaire.checkValidity()) {
+          formulaire.reportValidity();
+          return;
+        }
+
+        var nom = formulaire.querySelector('#nom').value.trim();
+        var prenom = nom.split(' ')[0];
+
+        confirmation.textContent = 'Merci ' + prenom + ', votre demande est bien reçue. (Démonstration : rien n\'est envoyé.)';
+        confirmation.hidden = false;
+        // "hidden" seul ne suffit pas : .formulaire impose "display: grid" dans le CSS.
+        formulaire.style.display = 'none';
+        confirmation.focus();
+      });
+    })();
+  </script>
 
 </body>
 </html>

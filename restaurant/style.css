@@ -387,6 +387,22 @@ a {
   outline-offset: 1px;
 }
 
+/* Message affiché après l'envoi du formulaire de démonstration (voir script en bas de page) */
+.confirmation-envoi {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid #c9e2d8;
+  border-radius: 8px;
+  background: #2a3833;
+  color: #f3efe7;
+  font-weight: 500;
+}
+
+.confirmation-envoi:focus {
+  outline: 2px solid #c9e2d8;
+  outline-offset: 2px;
+}
+
 
 /* ---------- 11. PIED DE PAGE ---------- */
 

@@ -941,6 +941,21 @@ body:has(#pause-animations:checked) .etape--soleil::before {
   outline-color: var(--nuit);
 }
 
+/* Message affiché après l'envoi du formulaire de démonstration (voir script en bas de page) */
+.confirmation-envoi {
+  padding: 18px 20px;
+  border: 2px solid var(--nuit);
+  border-radius: var(--rayon);
+  background: var(--nuit);
+  color: var(--creme);
+  font-weight: 500;
+}
+
+.confirmation-envoi:focus {
+  outline: 3px solid var(--nuit);
+  outline-offset: 3px;
+}
+
 /* Le champ piège, envoyé loin hors de l'écran */
 .piege {
   position: absolute;
