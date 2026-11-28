@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricochet — Festival de musique au bord du lac</title>
+  <meta name="description" content="Trois soirs de concerts sur la plage, à Genève, du 9 au 11 juillet 2027. Festival fictif : page réalisée pour un portfolio.">
+
+  <!-- Couleur de la barre du navigateur sur téléphone -->
+  <meta name="theme-color" content="#0e1b24">
+  <!-- Le site est sombre : on le dit au navigateur, qui affiche alors
+       les listes déroulantes et les barres de défilement en sombre aussi -->
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Aperçu quand on partage le lien (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ricochet — Festival de musique au bord du lac">
+  <meta property="og:description" content="Trois soirs, au ras de l'eau. Festival fictif réalisé pour un portfolio.">
+  <meta property="og:image" content="https://lemansiteweb.github.io/festival/apercu.png">
+  <meta property="og:url" content="https://lemansiteweb.github.io/festival/">
+
+  <!-- Les mêmes polices que sur tous les sites (Fraunces + Inter), copiées dans le site -->
+  <link rel="stylesheet" href="../polices/polices.css">
+  <!-- Le poinçon commun à tous les sites, en bas de page -->
+  <link rel="stylesheet" href="../signature.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="#accueil" class="logo">
+        <!-- Le logo dessine trois rebonds de caillou sur l'eau -->
+        <svg class="logo__marque" viewBox="0 0 36 16" aria-hidden="true" focusable="false">
+          <path d="M2 14 Q9 0 16 14 Q21 5 26 14 Q29.5 9 33 14"/>
+        </svg>
+        Ricochet
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav">
+          <li><a href="#programme">Programme</a></li>
+          <li><a href="#journee">La journée</a></li>
+          <li><a href="#infos">Infos</a></li>
+          <li><a href="#billets" class="bouton bouton--petit">Billets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1 : l'accroche, avec un coucher de soleil dessiné en CSS ===== -->
+    <section id="accueil" class="accroche">
+      <div class="conteneur accroche__contenu">
+        <!-- La date est insécable : elle ne se coupe jamais en deux lignes -->
+        <p class="surtitre">Festival de musique · Genève · <span class="insecable">9 – 11 juillet 2027</span></p>
+        <h1>Trois soirs,<br><span class="accroche__ligne2">au ras de l'eau.</span></h1>
+        <p class="accroche__texte">
+          Douze concerts, deux scènes posées sur la plage,
+          et un coucher de soleil compris dans le billet.
+        </p>
+        <div class="accroche__boutons">
+          <a href="#billets" class="bouton">Prendre mon billet</a>
+          <a href="#programme" class="bouton bouton--contour">Voir le programme</a>
+        </div>
+      </div>
+
+      <!-- Le décor : soleil, lac, reflet et caillou qui ricoche.
+           Aucune image : tout est fait avec des dégradés CSS et un petit dessin SVG.
+           aria-hidden="true" : c'est décoratif, les lecteurs d'écran l'ignorent. -->
+      <div class="scene" aria-hidden="true">
+        <div class="scene__halo"></div>
+        <div class="scene__soleil"></div>
+        <div class="scene__lac">
+          <div class="scene__reflet"></div>
+        </div>
+
+        <!-- viewBox = le « papier » du dessin : 1200 de large, 200 de haut.
+             Le dessin s'agrandit ou rétrécit avec l'écran sans se déformer. -->
+        <svg class="scene__ricochet" viewBox="0 0 1200 200" focusable="false">
+          <!-- La trajectoire en pointillés : une suite de courbes (Q = courbe simple) -->
+          <path class="trajectoire" d="M-320 172 Q-165 70 -10 70 Q145 70 300 172 Q430 21 560 150 Q660 46 760 134 Q835 64 910 122 Q965 78 1020 114 Q1057.5 90 1095 109"/>
+
+          <!-- Les ronds dans l'eau, un à chaque rebond -->
+          <ellipse class="rond rond--1" cx="300" cy="172" rx="46" ry="7"/>
+          <ellipse class="rond rond--2" cx="560" cy="150" rx="38" ry="6"/>
+          <ellipse class="rond rond--3" cx="760" cy="134" rx="30" ry="5"/>
+          <ellipse class="rond rond--4" cx="910" cy="122" rx="23" ry="4"/>
+          <ellipse class="rond rond--5" cx="1020" cy="114" rx="17" ry="3"/>
+          <ellipse class="rond rond--6" cx="1095" cy="109" rx="16" ry="3"/>
+          <ellipse class="rond rond--7" cx="1095" cy="109" rx="28" ry="4.5"/>
+
+          <!-- Le caillou : un groupe le déplace en largeur, l'autre en hauteur -->
+          <g class="caillou__x">
+            <g class="caillou__y">
+              <circle class="caillou__lueur" r="14"/>
+              <circle class="caillou__pierre" r="5"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bouton pour arrêter les animations (règle d'accessibilité : tout ce qui bouge
+           plus de 5 secondes doit pouvoir être mis en pause). Sans JavaScript :
+           c'est une case à cocher, et le CSS regarde si elle est cochée. -->
+      <label class="pause">
+        <input type="checkbox" id="pause-animations">
+        <span class="pause__icone" aria-hidden="true"></span>
+        Pause des animations
+      </label>
+    </section>
+
+    <!-- ===== BANDEAU DÉFILANT : les noms des artistes =====
+         Le texte est écrit deux fois de suite : quand la première moitié est sortie,
+         l'animation recommence, et on ne voit pas la coupure.
+         Caché aux lecteurs d'écran : les mêmes noms sont dans le programme. -->
+    <div class="bandeau-cadre" aria-hidden="true">
+      <div class="bandeau">
+        <div class="bandeau__piste">
+          <span>Mira Solstice</span><span>Orage Orange</span><span>Lune Basse</span>
+          <span>Nova Rive</span><span>Kilomètre Bleu</span><span>Chœur des Vagues</span>
+          <span>Les Galets</span><span>Sel &amp; Soda</span><span>Duo Brume</span>
+          <span>Les Hirondelles</span><span>Fanfare des Rives</span><span>Le Bal des Petits</span>
+          <span>Mira Solstice</span><span>Orage Orange</span><span>Lune Basse</span>
+          <span>Nova Rive</span><span>Kilomètre Bleu</span><span>Chœur des Vagues</span>
+          <span>Les Galets</span><span>Sel &amp; Soda</span><span>Duo Brume</span>
+          <span>Les Hirondelles</span><span>Fanfare des Rives</span><span>Le Bal des Petits</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 2 : le programme, un jour par colonne ===== -->
+    <section id="programme" class="section">
+      <div class="conteneur">
+        <div class="tete-section">
+          <h2 class="titre-section">Le programme</h2>
+          <p class="tete-section__texte">Portes ouvertes dès 16 h. Le dernier concert de chaque soir se joue sur la Grande Scène, face au lac.</p>
+        </div>
+
+        <div class="jours">
+          <!-- article = un bloc qui a du sens seul. ol = liste dans l'ordre (ici, l'ordre des heures) -->
+          <article class="jour jour--vendredi apparait">
+            <h3 class="jour__titre">
+              <span class="jour__nom">Vendredi</span>
+              <span class="jour__date">9 juillet</span>
+            </h3>
+            <p class="jour__ambiance">Les nuits douces</p>
+            <ol class="concerts">
+              <li class="concert">
+                <!-- time + datetime : une date lisible par les machines (agendas, Google) -->
+                <time class="concert__heure" datetime="2027-07-09T18:00">18 h</time>
+                <span class="concert__nom">Duo Brume</span>
+                <span class="concert__scene">Plage</span>
+              </li>
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-09T19:30">19 h 30</time>
+                <span class="concert__nom">Les Galets</span>
+                <span class="concert__scene">Plage</span>
+              </li>
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-09T21:00">21 h</time>
+                <span class="concert__nom">Nova Rive</span>
+                <span class="concert__scene">Grande Scène</span>
+              </li>
+              <li class="concert concert--tete">
+                <time class="concert__heure" datetime="2027-07-09T22:30">22 h 30</time>
+                <span class="concert__nom">Mira Solstice</span>
+                <span class="concert__scene">Grande Scène · tête d'affiche</span>
+              </li>
+            </ol>
+          </article>
+
+          <article class="jour jour--samedi apparait">
+            <h3 class="jour__titre">
+              <span class="jour__nom">Samedi</span>
+              <span class="jour__date">10 juillet</span>
+            </h3>
+            <p class="jour__ambiance">La grande nuit</p>
+            <ol class="concerts">
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-10T18:00">18 h</time>
+                <span class="concert__nom">Les Hirondelles</span>
+                <span class="concert__scene">Plage</span>
+              </li>
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-10T19:30">19 h 30</time>
+                <span class="concert__nom">Sel &amp; Soda</span>
+                <span class="concert__scene">Plage</span>
+              </li>
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-10T21:00">21 h</time>
+                <span class="concert__nom">Kilomètre Bleu</span>
+                <span class="concert__scene">Grande Scène</span>
+              </li>
+              <li class="concert concert--tete">
+                <time class="concert__heure" datetime="2027-07-10T23:00">23 h</time>
+                <span class="concert__nom">Orage Orange</span>
+                <span class="concert__scene">Grande Scène · tête d'affiche</span>
+              </li>
+            </ol>
+          </article>
+
+          <article class="jour jour--dimanche apparait">
+            <h3 class="jour__titre">
+              <span class="jour__nom">Dimanche</span>
+              <span class="jour__date">11 juillet</span>
+            </h3>
+            <p class="jour__ambiance">En famille, dès 15 h</p>
+            <ol class="concerts">
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-11T15:00">15 h</time>
+                <span class="concert__nom">Le Bal des Petits</span>
+                <span class="concert__scene">Plage</span>
+              </li>
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-11T17:00">17 h</time>
+                <span class="concert__nom">Fanfare des Rives</span>
+                <span class="concert__scene">Plage</span>
+              </li>
+              <li class="concert">
+                <time class="concert__heure" datetime="2027-07-11T19:00">19 h</time>
+                <span class="concert__nom">Chœur des Vagues</span>
+                <span class="concert__scene">Grande Scène</span>
+              </li>
+              <li class="concert concert--tete">
+                <time class="concert__heure" datetime="2027-07-11T21:00">21 h</time>
+                <span class="concert__nom">Lune Basse</span>
+                <span class="concert__scene">Grande Scène · tête d'affiche</span>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3 : une journée type, sous forme de frise ===== -->
+    <section id="journee" class="section section--fond">
+      <div class="conteneur">
+        <div class="tete-section">
+          <h2 class="titre-section">Une journée à Ricochet</h2>
+          <p class="tete-section__texte">De la première baignade au dernier rappel, voici comment se déroule une journée sur la plage.</p>
+        </div>
+
+        <!-- La frise : verticale sur téléphone, horizontale sur grand écran -->
+        <ol class="frise">
+          <li class="etape apparait">
+            <time class="etape__heure" datetime="14:00">14 h</time>
+            <h3>La plage ouvre</h3>
+            <p>Baignade surveillée jusqu'à 20 h, transats à l'ombre des platanes.</p>
+          </li>
+          <li class="etape apparait">
+            <time class="etape__heure" datetime="16:00">16 h</time>
+            <h3>Les portes ouvrent</h3>
+            <p>Dix stands de producteurs de la région, une option végétarienne partout.</p>
+          </li>
+          <li class="etape apparait">
+            <time class="etape__heure" datetime="18:00">18 h</time>
+            <h3>Premiers concerts</h3>
+            <p>Sur la scène de la Plage, les pieds dans le sable.</p>
+          </li>
+          <li class="etape etape--soleil apparait">
+            <time class="etape__heure" datetime="21:25">21 h 25</time>
+            <h3>Coucher de soleil</h3>
+            <p>Le moment où tout le monde se retourne vers le lac.</p>
+          </li>
+          <li class="etape apparait">
+            <time class="etape__heure" datetime="22:30">22 h 30</time>
+            <h3>Tête d'affiche</h3>
+            <p>Sur la Grande Scène, face à l'eau.</p>
+          </li>
+          <li class="etape apparait">
+            <time class="etape__heure" datetime="01:00">1 h</time>
+            <h3>Retour en ville</h3>
+            <p>Navettes gratuites et bateau de nuit jusqu'au centre.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4 : billetterie (le seul vrai appel à l'action de la page) ===== -->
+    <section id="billets" class="section section--corail">
+      <div class="conteneur billets">
+        <div class="billets__intro">
+          <h2 class="titre-section">Prendre son billet</h2>
+          <p>Choisissez votre pass : les billets arrivent par e-mail, à présenter sur le téléphone à l'entrée.</p>
+          <p class="billets__note">Entrée gratuite pour les moins de 12 ans accompagnés d'un adulte.</p>
+        </div>
+
+        <!-- Formulaire de démonstration : il n'envoie rien (action="#").
+             Pour un vrai client, on le relierait à une billetterie en ligne. -->
+        <form class="formulaire" action="#" method="post">
+
+          <!-- fieldset + legend : regroupe des choix et leur donne un titre commun.
+               Chaque carte est un bouton radio caché, habillé en CSS. -->
+          <fieldset class="pass champ--large">
+            <legend>Votre pass</legend>
+
+            <label class="pass__choix apparait">
+              <input type="radio" name="pass" value="un-soir" required>
+              <span class="pass__nom">Pass 1 soir</span>
+              <span class="pass__detail">Vendredi ou samedi</span>
+              <!-- Le prix « 49.– » est lu bizarrement par les lecteurs d'écran :
+                   on leur donne une version en toutes lettres, cachée à l'écran -->
+              <span class="pass__prix" aria-hidden="true">49.–</span>
+              <span class="visuellement-cache">49 francs</span>
+            </label>
+
+            <label class="pass__choix apparait">
+              <input type="radio" name="pass" value="trois-soirs" checked>
+              <span class="pass__badge">Le plus choisi</span>
+              <span class="pass__nom">Pass 3 soirs</span>
+              <span class="pass__detail">Tout le festival</span>
+              <span class="pass__prix" aria-hidden="true">119.–</span>
+              <span class="visuellement-cache">119 francs</span>
+            </label>
+
+            <label class="pass__choix apparait">
+              <input type="radio" name="pass" value="dimanche">
+              <span class="pass__nom">Dimanche en famille</span>
+              <span class="pass__detail">Dès 15 h</span>
+              <span class="pass__prix" aria-hidden="true">25.–</span>
+              <span class="visuellement-cache">25 francs</span>
+            </label>
+          </fieldset>
+
+          <div class="champ">
+            <label for="nombre">Nombre de billets</label>
+            <select id="nombre" name="nombre">
+              <option selected>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <!-- Champ piège (« pot de miel ») : invisible pour un humain.
+               Un robot qui remplit tous les champs le remplit aussi : on sait alors que c'est du spam. -->
+          <div class="piege" aria-hidden="true">
+            <label for="site-web">Ne pas remplir</label>
+            <input type="text" id="site-web" name="site-web" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="bouton bouton--nuit champ--large">Réserver mes billets</button>
+          <p class="billets__note champ--large">Démonstration : ce formulaire n'envoie rien et aucun paiement n'est demandé.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5 : venir au festival + questions fréquentes ===== -->
+    <section id="infos" class="section">
+      <div class="conteneur grille-2">
+        <div>
+          <h2 class="titre-section">Venir au festival</h2>
+          <dl class="acces">
+            <div><dt>À vélo</dt><dd>800 places surveillées à l'entrée nord.</dd></div>
+            <div><dt>En navette</dt><dd>Gratuite depuis la gare, toutes les 10 minutes.</dd></div>
+            <div><dt>En bateau</dt><dd>Depuis le centre-ville, de 16 h à 1 h.</dd></div>
+            <div><dt>En voiture</dt><dd>Pas de parking sur place : on vous le déconseille.</dd></div>
+          </dl>
+          <address class="adresse">
+            Ricochet · Plage Imaginaire<br>
+            1201 Genève
+          </address>
+        </div>
+
+        <div>
+          <h2 class="titre-section">Questions fréquentes</h2>
+          <!-- details + summary : un accordéon qui s'ouvre au clic, sans JavaScript.
+               name="faq" : ouvrir une question referme la précédente. -->
+          <div class="faq">
+            <details name="faq">
+              <summary>Peut-on venir avec des enfants ?</summary>
+              <p>Oui. Le dimanche est pensé pour eux, et l'entrée est gratuite pour les moins de 12 ans accompagnés d'un adulte.</p>
+            </details>
+            <details name="faq">
+              <summary>Que se passe-t-il s'il pleut ?</summary>
+              <p>Le festival a lieu par tous les temps. En cas d'orage, les concerts sont suspendus puis reprennent dès que possible.</p>
+            </details>
+            <details name="faq">
+              <summary>Peut-on sortir et revenir ?</summary>
+              <p>Oui, autant de fois que vous voulez, avec le bracelet remis à l'entrée.</p>
+            </details>
+            <details name="faq">
+              <summary>Le site est-il accessible en fauteuil roulant ?</summary>
+              <p>Oui : chemins en dur jusqu'aux deux scènes, plateforme surélevée et toilettes adaptées.</p>
+            </details>
+            <details name="faq">
+              <summary>Les verres sont-ils jetables ?</summary>
+              <p>Non : gobelet consigné à 2.–, rendu à la sortie. L'eau est gratuite aux fontaines.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <div class="conteneur pied__contenu">
+      <div>
+        <p>© 2026 Ricochet</p>
+        <p class="pied__mention">Festival fictif : page réalisée pour un portfolio.</p>
+      </div>
+
+      <!-- La signature : la même sur tous les sites (style dans ../signature.css) -->
+      <a class="signature" href="https://lemansiteweb.github.io/">
+        <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+          <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+          <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+          <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+        </svg>
+        <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

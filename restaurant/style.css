@@ -408,6 +408,20 @@ a {
   color: #8c9792;
 }
 
+/* Le texte à gauche, la signature à droite (l'un sous l'autre sur téléphone) */
+.pied__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+/* Couleur de la vague de la signature (voir ../signature.css) */
+.pied {
+  --signature-accent: #c9e2d8;
+}
+
 
 /* =========================================================
    ADAPTATION AUX GRANDS ÉCRANS

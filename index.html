@@ -19,6 +19,8 @@
   <meta property="og:url" content="https://lemansiteweb.github.io/">
   <!-- Polices copiées dans le site : rien n'est chargé chez Google -->
   <link rel="stylesheet" href="polices/polices.css">
+  <!-- Le poinçon commun à tous les sites, en bas de page -->
+  <link rel="stylesheet" href="signature.css">
 
   <!-- Page d'accueil du portfolio : le style est directement ici, car il est court -->
   <style>
@@ -105,10 +107,22 @@
       height: 120px;
       margin-bottom: 20px;
       border-radius: 8px;
+    }
+
+    .apercu--restaurant {
       background:
         radial-gradient(circle at 80% 25%, rgba(47, 93, 80, 0.35), transparent 60%),
         radial-gradient(circle at 15% 85%, rgba(214, 170, 110, 0.45), transparent 55%),
         #faf7f2;
+    }
+
+    /* Le festival : un coucher de soleil sur le lac, en trois couches.
+       La première écrite est dessinée au-dessus des autres. */
+    .apercu--festival {
+      background:
+        linear-gradient(to bottom, transparent 64%, #23303f 64%, #0e1b24),          /* le lac */
+        radial-gradient(circle at 72% 64%, #fff0c0, #ffc95c 22px, #ff8a55 33px, transparent 34px), /* le soleil */
+        linear-gradient(to bottom, #0e1b24, #3a2c44 34%, #d46a50 56%, #ffb46e 64%); /* le ciel */
     }
 
     .projet h3 {
@@ -146,6 +160,20 @@
       /* Gris assez foncé pour rester lisible : contraste 4,9 (minimum conseillé : 4,5) */
       color: #686b73;
     }
+
+    /* Le texte à gauche, la signature à droite (l'un sous l'autre sur téléphone) */
+    .pied__contenu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 32px;
+    }
+
+    /* Couleur de la vague de la signature, voir signature.css */
+    :root {
+      --signature-accent: #3d5a80;
+    }
   </style>
 </head>
 <body>
@@ -156,8 +184,8 @@
       <h1>Des pages web simples, rapides et lisibles sur téléphone.</h1>
       <p class="intro">
         Je crée des pages d'accueil en HTML et CSS pour des commerces,
-        des clubs et des associations : horaires, adresse, présentation
-        et un moyen simple de vous contacter.
+        des événements, des clubs et des associations : programme, horaires,
+        adresse, présentation et un moyen simple de vous contacter.
       </p>
     </div>
   </header>
@@ -166,7 +194,7 @@
     <h2>Projets</h2>
     <div class="projets">
       <a class="projet" href="restaurant/">
-        <div class="apercu" aria-hidden="true"></div>
+        <div class="apercu apercu--restaurant" aria-hidden="true"></div>
         <h3>Le Quai Fleuri</h3>
         <p>Page d'accueil d'un bistrot : carte, horaires, adresse et demande de réservation.</p>
         <ul class="etiquettes">
@@ -175,12 +203,33 @@
           <li>Mobile</li>
         </ul>
       </a>
+      <a class="projet" href="festival/">
+        <div class="apercu apercu--festival" aria-hidden="true"></div>
+        <h3>Ricochet</h3>
+        <p>Page d'un festival de musique : programme, journée type, billetterie et questions fréquentes.</p>
+        <ul class="etiquettes">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Animations</li>
+          <li>Mobile</li>
+        </ul>
+      </a>
     </div>
   </main>
 
   <footer>
-    <div class="conteneur">
-      Les projets présentés sont des exemples fictifs réalisés pour ce portfolio.
+    <div class="conteneur pied__contenu">
+      <span>Les projets présentés sont des exemples fictifs réalisés pour ce portfolio.</span>
+
+      <!-- La signature, la même sur tous les sites (style dans signature.css) -->
+      <span class="signature">
+        <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+          <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+          <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+          <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+        </svg>
+        <span>Sites conçus par <strong>LemanSiteWeb</strong></span>
+      </span>
     </div>
   </footer>
 

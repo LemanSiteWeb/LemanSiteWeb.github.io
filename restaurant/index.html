@@ -24,6 +24,9 @@
        Elles sont copiées dans le site (dossier polices/) : rien n'est chargé chez Google. -->
   <link rel="stylesheet" href="../polices/polices.css">
 
+  <!-- Le poinçon commun à tous les sites, en bas de page -->
+  <link rel="stylesheet" href="../signature.css">
+
   <!-- Notre feuille de style -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -252,9 +255,21 @@
 
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
-    <div class="conteneur">
-      <p>© 2026 Le Quai Fleuri</p>
-      <p class="pied__mention">Restaurant fictif : page réalisée pour un portfolio.</p>
+    <div class="conteneur pied__contenu">
+      <div>
+        <p>© 2026 Le Quai Fleuri</p>
+        <p class="pied__mention">Restaurant fictif : page réalisée pour un portfolio.</p>
+      </div>
+
+      <!-- La signature : la même sur tous les sites (style dans ../signature.css) -->
+      <a class="signature" href="https://lemansiteweb.github.io/">
+        <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+          <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+          <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+          <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+        </svg>
+        <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+      </a>
     </div>
   </footer>
 

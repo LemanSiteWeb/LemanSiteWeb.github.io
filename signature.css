@@ -1,0 +1,63 @@
+/* =========================================================
+   SIGNATURE LemanSiteWeb
+   Le petit poinçon en bas de chaque site : deux chevrons de code
+   et une vague au milieu (le Léman), suivis de « Site conçu par… ».
+
+   Ce fichier est le même pour tous les sites. Il prend la couleur
+   du texte autour de lui (currentColor) : il s'accorde tout seul
+   à n'importe quelle palette.
+
+   Pour colorer la vague, chaque site peut définir la variable
+   --signature-accent dans son propre style.css.
+   ========================================================= */
+
+.signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.signature svg {
+  flex-shrink: 0;      /* le dessin ne s'écrase jamais, même sur petit écran */
+  width: 2.4em;
+  height: 1.1em;
+  overflow: visible;
+}
+
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+.signature .signature__vague {
+  stroke: var(--signature-accent, currentColor);
+}
+
+.signature strong {
+  font-weight: 600;
+}
+
+/* Au survol, les chevrons s'écartent un peu, comme pour laisser passer la vague */
+.signature:hover .signature__gauche,
+.signature:focus-visible .signature__gauche {
+  transform: translateX(-3px);
+}
+
+.signature:hover .signature__droite,
+.signature:focus-visible .signature__droite {
+  transform: translateX(3px);
+}
+
+.signature:hover strong,
+.signature:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -4,10 +4,12 @@
    Fraunces et Inter sont sous licence libre SIL Open Font License.
    Ce sont des polices « variables » : un seul fichier contient toutes les graisses. */
 
+/* Fraunces contient les graisses de 100 (très fine) à 900 (très grasse).
+   Elle s'adapte aussi seule à la taille du texte : plus fine et plus contrastée en très grand. */
 @font-face {
   font-family: "Fraunces";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 100 900;
   font-display: swap;
   src: url("fraunces.woff2") format("woff2");
 }
