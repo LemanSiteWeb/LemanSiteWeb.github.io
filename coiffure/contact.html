@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendez-vous et contact — Atelier Bise, Carouge</title>
+  <meta name="description" content="Demandez un rendez-vous chez Atelier Bise : formulaire, horaires et adresse. Salon fictif : site de 3 pages réalisé pour un portfolio.">
+
+  <meta name="theme-color" content="#fbf5f2">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rendez-vous et contact — Atelier Bise">
+  <meta property="og:description" content="Votre rendez-vous, en deux minutes. Salon fictif réalisé pour un portfolio.">
+  <meta property="og:image" content="https://lemansiteweb.github.io/coiffure/apercu.jpg">
+  <meta property="og:url" content="https://lemansiteweb.github.io/coiffure/contact.html">
+
+  <link rel="preload" href="../polices/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../polices/polices.css">
+  <link rel="stylesheet" href="../signature.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE : le même sur les 3 pages, seul aria-current change ===== -->
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="index.html" class="logo">
+        <svg class="logo__marque" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M18 50 C14 30 26 14 42 16 C54 18 54 34 42 36 C34 37 30 29 36 25"/>
+        </svg>
+        Atelier Bise
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="prestations.html">Prestations</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Sur cette page, le bouton descend directement à la carte du formulaire (id="demande") -->
+      <a href="#demande" class="bouton bouton--petit entete__rdv">Rendez-vous</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===== ACCROCHE ===== -->
+    <section class="accroche accroche--page">
+      <div class="conteneur">
+        <p class="surtitre">Rendez-vous · Contact</p>
+        <h1>
+          <span class="ligne">Votre rendez-vous,</span>
+          <span class="ligne ligne--accent">en deux minutes.</span>
+        </h1>
+        <p class="accroche__texte">
+          Dites-nous ce que vous souhaitez et quand vous êtes libre :
+          le salon vous propose un horaire par e-mail ou par téléphone.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== LE FORMULAIRE ET LES INFORMATIONS PRATIQUES ===== -->
+    <section class="section section--serree" aria-label="Demande de rendez-vous">
+      <div class="conteneur contact">
+
+        <div class="carte-formulaire" id="demande">
+          <!-- .insecable : « rendez-vous » ne se coupe jamais au trait d'union -->
+          <h2 class="titre-section titre-section--petit">Demande de <span class="insecable">rendez-vous</span></h2>
+
+          <!-- Formulaire de démonstration : il n'envoie rien (action="#").
+               Pour un vrai client, on le relierait à un service de formulaire,
+               qui transmet chaque demande au salon par e-mail. -->
+          <form class="formulaire" id="formulaire-rdv" action="#" method="post">
+            <div class="champ">
+              <!-- Le "for" du label correspond à l'"id" du champ : cliquer sur le texte active le champ -->
+              <label for="nom">Prénom et nom</label>
+              <input type="text" id="nom" name="nom" autocomplete="name" required>
+            </div>
+            <div class="champ">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="champ">
+              <label for="telephone">Téléphone <span class="facultatif">(facultatif)</span></label>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+            </div>
+            <div class="champ">
+              <label for="prestation">Prestation</label>
+              <!-- La première option a une valeur vide : avec "required", il faut en choisir une autre -->
+              <select id="prestation" name="prestation" required>
+                <option value="">Choisir une prestation</option>
+                <option value="coupe-femme">Coupe femme</option>
+                <option value="coupe-homme">Coupe homme ou enfant</option>
+                <option value="couleur">Couleur ou balayage</option>
+                <option value="soin">Soin ou coiffure de fête</option>
+                <option value="conseil">Je ne sais pas encore : un conseil</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label for="jour">Jour préféré</label>
+              <select id="jour" name="jour">
+                <option value="">Peu importe</option>
+                <option>Mardi</option>
+                <option>Mercredi</option>
+                <option>Jeudi</option>
+                <option>Vendredi</option>
+                <option>Samedi</option>
+              </select>
+            </div>
+
+            <!-- Un groupe de boutons radio : fieldset + legend donnent le titre du groupe -->
+            <fieldset class="champ">
+              <legend>Moment de la journée</legend>
+              <div class="choix__options">
+                <label class="choix__option"><input type="radio" name="moment" value="matin"> Matin</label>
+                <label class="choix__option"><input type="radio" name="moment" value="apres-midi"> Après-midi</label>
+                <label class="choix__option"><input type="radio" name="moment" value="" checked> Peu importe</label>
+              </div>
+            </fieldset>
+
+            <div class="champ champ--large">
+              <label for="message">Message <span class="facultatif">(facultatif)</span></label>
+              <textarea id="message" name="message" rows="4" placeholder="Longueur actuelle, envie de changement, allergie…"></textarea>
+            </div>
+
+            <!-- Champ piège contre les robots (voir style.css, section 11).
+                 aria-hidden et tabindex="-1" : ni les lecteurs d'écran ni la touche Tab n'y vont. -->
+            <div class="champ-piege" aria-hidden="true">
+              <label for="site-web">Ne pas remplir ce champ</label>
+              <input type="text" id="site-web" name="site_web" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="champ--large formulaire__envoi">
+              <button type="submit" class="bouton">Envoyer ma demande</button>
+              <p class="formulaire__note">Démonstration : ce formulaire n'envoie rien.</p>
+            </div>
+          </form>
+
+          <!-- Message de confirmation, affiché par le script en bas de page après l'envoi.
+               role="status" et aria-live : un lecteur d'écran l'annonce dès qu'il apparaît. -->
+          <p class="confirmation-envoi" id="confirmation-rdv" role="status" aria-live="polite" tabindex="-1" hidden></p>
+        </div>
+
+        <!-- La colonne d'informations pratiques -->
+        <aside class="infos" aria-label="Informations pratiques">
+          <h2>Horaires</h2>
+          <dl class="horaires horaires--clair">
+            <div><dt>Lundi</dt><dd class="ferme">Fermé</dd></div>
+            <div><dt>Mardi – Vendredi</dt><dd>9&nbsp;h – 19&nbsp;h</dd></div>
+            <div><dt>Samedi</dt><dd>8&nbsp;h&nbsp;30 – 16&nbsp;h</dd></div>
+            <div><dt>Dimanche</dt><dd class="ferme">Fermé</dd></div>
+          </dl>
+
+          <h2>Adresse</h2>
+          <address class="adresse">
+            Atelier Bise<br>
+            Rue Imaginaire 8<br>
+            1227 Carouge<br>
+            <a href="tel:+41000000000">+41 00 000 00 00</a><br>
+            <a href="mailto:contact@exemple.ch">contact@exemple.ch</a>
+          </address>
+
+          <!-- Sur un vrai site, cette information est obligatoire dès qu'un formulaire collecte des données -->
+          <h2>Vos données</h2>
+          <p>
+            Les informations du formulaire servent uniquement à vous proposer un rendez-vous.
+            Elles ne sont ni revendues ni utilisées pour de la publicité.
+            Sur ce site de démonstration, rien n'est envoyé ni enregistré.
+          </p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE : le même sur les 3 pages ===== -->
+  <footer class="pied">
+    <div class="conteneur pied__contenu">
+      <div>
+        <p class="pied__nom">Atelier Bise</p>
+        <p class="pied__mention">Salon fictif : site réalisé pour un portfolio.</p>
+      </div>
+
+      <ul class="reseaux" aria-label="Réseaux sociaux">
+        <li>
+          <a href="https://www.instagram.com/" aria-label="Instagram (lien d'exemple)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/" aria-label="Facebook (lien d'exemple)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.5H9v7h3.5v-7H15l.5-3.5h-3V7.6c0-.6.4-.9 1-.9H15z"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <a class="signature" href="https://lemansiteweb.github.io/">
+        <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+          <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+          <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+          <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+        </svg>
+        <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Démonstration : le formulaire n'envoie rien.
+       1. Il choisit déjà la prestation si on arrive depuis la page des tarifs.
+       2. À l'envoi, il vérifie les champs obligatoires et le champ piège,
+          puis affiche une confirmation dans la page, sans la recharger. -->
+  <script>
+    (function () {
+      var formulaire = document.getElementById('formulaire-rdv');
+      var confirmation = document.getElementById('confirmation-rdv');
+      if (!formulaire || !confirmation) return;
+
+      var choixPrestation = document.getElementById('prestation');
+
+      // 1. L'adresse peut contenir « ?prestation=couleur » (liens de la page Prestations).
+      //    On lit ce mot, et on ne l'accepte que s'il fait partie de la liste.
+      var demandee = new URLSearchParams(window.location.search).get('prestation');
+      if (demandee) {
+        for (var i = 0; i < choixPrestation.options.length; i++) {
+          if (choixPrestation.options[i].value !== '' && choixPrestation.options[i].value === demandee) {
+            choixPrestation.value = demandee;
+          }
+        }
+      }
+
+      formulaire.addEventListener('submit', function (evenement) {
+        // On empêche le vrai envoi : sur cette démonstration, rien ne part.
+        evenement.preventDefault();
+
+        // Les champs marqués "required" en HTML : checkValidity() les vérifie tous,
+        // reportValidity() affiche le message du navigateur sur le premier qui manque.
+        if (!formulaire.checkValidity()) {
+          formulaire.reportValidity();
+          return;
+        }
+
+        // 2. Le champ piège est rempli : c'est un robot. On fait comme si tout allait bien,
+        //    pour qu'il ne sache pas qu'il a été repéré, mais un vrai site n'enverrait rien.
+        var robot = document.getElementById('site-web').value !== '';
+
+        var prenom = document.getElementById('nom').value.trim().split(' ')[0];
+        var prestation = choixPrestation.options[choixPrestation.selectedIndex].text;
+        var jour = document.getElementById('jour').value;
+
+        // Avec un jour : « Merci Léa, votre demande « Couleur », de préférence le mardi, est bien reçue. »
+        // Sans jour :    « Merci Léa, votre demande « Couleur » est bien reçue. »
+        var texte = 'Merci ' + prenom + ', votre demande « ' + prestation + ' »';
+        if (jour) {
+          texte += ', de préférence le ' + jour.toLowerCase() + ',';
+        }
+        texte += ' est bien reçue. (Démonstration : rien n\'est envoyé.)';
+
+        // textContent (et non innerHTML) : ce que la personne a tapé reste du simple texte,
+        // jamais du code que le navigateur exécuterait.
+        confirmation.textContent = texte;
+        confirmation.hidden = false;
+        // "hidden" seul ne suffit pas : .formulaire impose "display: grid" dans le CSS.
+        formulaire.style.display = 'none';
+        confirmation.focus();
+
+        if (robot) {
+          console.info('Champ piège rempli : demande ignorée.');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon d'Atelier Bise : un carré prune et une mèche bouclée couleur pêche -->
+  <rect width="64" height="64" rx="16" fill="#8b3a5e"/>
+  <path d="M18 50 C14 30 26 14 42 16 C54 18 54 34 42 36 C34 37 30 29 36 25" fill="none" stroke="#f6d3c2" stroke-width="6" stroke-linecap="round"/>
+</svg>

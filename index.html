@@ -115,6 +115,41 @@
       border: 1px solid #e3e1db;
     }
 
+    /* Une vraie capture de l'accueil du salon de coiffure */
+    .apercu--coiffure {
+      background: url("coiffure/vignette.jpg") left top / cover;
+      border: 1px solid #e3e1db;
+    }
+
+    /* Le site de 3 pages prend toute la largeur de la grille, au-dessus des deux autres */
+    .projet--large {
+      grid-column: 1 / -1;
+    }
+
+    /* Sur grand écran : l'image à gauche, le texte à droite */
+    @media (min-width: 720px) {
+      .projet--large {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .projet--large .apercu {
+        margin-bottom: 0;
+      }
+    }
+
+    /* Deux classes : l'emporte sur « .projet p », écrit plus bas */
+    .projet .projet__formule {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #3d5a80;
+    }
+
     /* Le festival : un coucher de soleil sur le lac, en trois couches.
        La première écrite est dessinée au-dessus des autres. */
     .apercu--festival {
@@ -214,9 +249,9 @@
       <p class="surtitre">Portfolio</p>
       <h1>Des pages web simples, rapides et lisibles sur téléphone.</h1>
       <p class="intro">
-        Je crée des pages d'accueil en HTML et CSS pour des commerces,
-        des événements, des clubs et des associations : programme, horaires,
-        adresse, présentation et un moyen simple de vous contacter.
+        Je crée des pages d'accueil et des petits sites de 3 pages en HTML et CSS
+        pour des commerces, des événements, des clubs et des associations :
+        programme, horaires, adresse, présentation et un moyen simple de vous contacter.
       </p>
       <p class="offre">Votre page d'accueil sur mesure dès 80 $, livrée en 3 jours.</p>
       <a class="bouton" href="https://www.fiverr.com/lemansiteweb/build-a-responsive-html-css-landing-page-for-your-website">Commander sur Fiverr</a>
@@ -226,6 +261,22 @@
   <main class="conteneur">
     <h2>Projets</h2>
     <div class="projets">
+      <a class="projet projet--large" href="coiffure/">
+        <div class="apercu apercu--coiffure" aria-hidden="true"></div>
+        <div>
+          <p class="projet__formule">Site de 3 pages</p>
+          <h3>Atelier Bise</h3>
+          <p>Site d'un salon de coiffure : accueil, prestations et tarifs, demande de rendez-vous. Le même menu et le même style sur les trois pages.</p>
+          <ul class="etiquettes">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>3 pages</li>
+            <li>Formulaire</li>
+            <li>Animations</li>
+            <li>Mobile</li>
+          </ul>
+        </div>
+      </a>
       <a class="projet" href="restaurant/">
         <div class="apercu apercu--restaurant" aria-hidden="true"></div>
         <h3>Le Quai Fleuri</h3>

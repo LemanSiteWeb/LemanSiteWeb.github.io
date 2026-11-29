@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Un titre différent sur chacune des 3 pages : c'est lui qui s'affiche dans l'onglet et sur Google -->
+  <title>Atelier Bise — Salon de coiffure à Carouge</title>
+  <meta name="description" content="Salon de coiffure sur rendez-vous à Carouge : coupes, couleurs, balayages et soins. Salon fictif : site de 3 pages réalisé pour un portfolio.">
+
+  <!-- Couleur de la barre du navigateur sur téléphone, et thème clair -->
+  <meta name="theme-color" content="#fbf5f2">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Aperçu quand on partage le lien (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atelier Bise — Salon de coiffure à Carouge">
+  <meta property="og:description" content="Une coupe qui tient, même un jour de bise. Salon fictif : site de 3 pages réalisé pour un portfolio.">
+  <meta property="og:image" content="https://lemansiteweb.github.io/coiffure/apercu.jpg">
+  <meta property="og:url" content="https://lemansiteweb.github.io/coiffure/">
+
+  <!-- Rapidité : on demande les deux polices tout de suite, avant même de lire le CSS.
+       Le texte s'affiche ainsi plus vite dans la bonne police. -->
+  <link rel="preload" href="../polices/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Les mêmes polices que sur tous les sites (Fraunces + Inter), copiées dans le site -->
+  <link rel="stylesheet" href="../polices/polices.css">
+  <!-- Le poinçon commun à tous les sites, en bas de page -->
+  <link rel="stylesheet" href="../signature.css">
+  <!-- Une seule feuille de style pour les 3 pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premier élément atteint avec la touche Tab : il saute directement au contenu -->
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE : le même sur les 3 pages ===== -->
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="index.html" class="logo">
+        <svg class="logo__marque" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M18 50 C14 30 26 14 42 16 C54 18 54 34 42 36 C34 37 30 29 36 25"/>
+        </svg>
+        Atelier Bise
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <!-- aria-current="page" : le lien de la page où l'on se trouve -->
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="prestations.html">Prestations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="bouton bouton--petit entete__rdv">Rendez-vous</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===== SECTION 1 : l'accroche, avec le nuancier dessiné en CSS ===== -->
+    <section class="accroche">
+      <div class="conteneur accroche__grille">
+        <div>
+          <p class="surtitre">Salon de coiffure · Carouge</p>
+          <!-- Chaque ligne dans un <span> : on peut les animer l'une après l'autre -->
+          <h1>
+            <span class="ligne">Une coupe qui tient,</span>
+            <span class="ligne ligne--accent">même un jour de bise.</span>
+          </h1>
+          <p class="accroche__texte">
+            Coupes, couleurs et balayages sur rendez-vous, dans un petit salon
+            de quartier où l'on prend le temps de vous écouter avant de couper.
+          </p>
+          <div class="accroche__boutons">
+            <a href="contact.html" class="bouton">Prendre rendez-vous</a>
+            <a href="prestations.html" class="bouton bouton--contour">Voir les tarifs</a>
+          </div>
+        </div>
+
+        <!-- Le décor : un nuancier de 7 mèches que la bise fait balancer.
+             Aucune image : des dégradés CSS et trois traits en SVG.
+             aria-hidden="true" : c'est décoratif, les lecteurs d'écran l'ignorent. -->
+        <div class="nuancier" aria-hidden="true">
+          <!-- pathLength="100" : chaque trait « mesure » 100, quelle que soit sa vraie longueur.
+               Le CSS peut alors le dessiner progressivement avec stroke-dasharray: 100. -->
+          <svg class="nuancier__vent" viewBox="0 0 400 300" focusable="false">
+            <path pathLength="100" d="M-20 95 C50 65 110 125 190 92 S330 70 420 98"/>
+            <path pathLength="100" d="M-20 155 C60 128 130 185 220 150 S350 132 420 158"/>
+            <path pathLength="100" d="M-20 215 C70 190 150 240 250 210 S360 196 420 216"/>
+          </svg>
+          <div class="nuancier__barre"></div>
+          <ul class="nuancier__meches">
+            <!-- Chaque mèche reçoit sa couleur du haut, sa couleur du bas et sa longueur -->
+            <li class="meche" style="--haut: #f4e3c3; --bas: #d4b27c; --longueur: 70%;"></li>
+            <li class="meche" style="--haut: #e9c48a; --bas: #b9853f; --longueur: 86%;"></li>
+            <li class="meche" style="--haut: #eba070; --bas: #a8532a; --longueur: 78%;"></li>
+            <li class="meche" style="--haut: #a3714f; --bas: #5e3a24; --longueur: 94%;"></li>
+            <li class="meche" style="--haut: #b75c86; --bas: #6e2b49; --longueur: 82%;"></li>
+            <li class="meche" style="--haut: #5a4038; --bas: #241816; --longueur: 90%;"></li>
+            <li class="meche" style="--haut: #dcd6d8; --bas: #9a9296; --longueur: 74%;"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2 : trois habitudes du salon ===== -->
+    <section class="section" aria-labelledby="titre-salon">
+      <div class="conteneur">
+        <p class="surtitre">Le salon</p>
+        <h2 id="titre-salon" class="titre-section">Trois habitudes de la maison.</h2>
+        <ul class="atouts">
+          <li class="atout">
+            <span class="atout__icone" aria-hidden="true">
+              <!-- Icône calendrier -->
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            </span>
+            <h3>Sur rendez-vous</h3>
+            <p>Pas de salle d'attente pleine : votre place est réservée, à l'heure prévue.</p>
+          </li>
+          <li class="atout">
+            <span class="atout__icone" aria-hidden="true">
+              <!-- Icône bulle de discussion -->
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M4 5.5h16v10H10l-5 4v-4H4z"/></svg>
+            </span>
+            <h3>Le conseil d'abord</h3>
+            <p>Quelques minutes d'échange avant chaque coupe, pour savoir ce qui vous ira vraiment.</p>
+          </li>
+          <li class="atout">
+            <span class="atout__icone" aria-hidden="true">
+              <!-- Icône goutte -->
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5c3.4 4.1 6 7.3 6 10.4a6 6 0 0 1-12 0c0-3.1 2.6-6.3 6-10.4z"/></svg>
+            </span>
+            <h3>Des produits doux</h3>
+            <p>Shampooings sans sulfates et couleurs choisies pour les cuirs chevelus sensibles.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3 : les prestations les plus demandées (liens vers la page Prestations) ===== -->
+    <section class="section section--fond" aria-labelledby="titre-vedettes">
+      <div class="conteneur">
+        <p class="surtitre">Prestations</p>
+        <h2 id="titre-vedettes" class="titre-section">Les plus demandées.</h2>
+        <ul class="vedettes">
+          <!-- Chaque carte mène directement à la bonne catégorie de la page Prestations (#femme, #couleur) -->
+          <li>
+            <a class="vedette" href="prestations.html#femme">
+              <h3>Coupe et brushing</h3>
+              <p>Diagnostic, shampooing, coupe et mise en forme.</p>
+              <p class="vedette__prix"><span class="prix-des">dès</span> 68.–</p>
+            </a>
+          </li>
+          <li>
+            <a class="vedette" href="prestations.html#couleur">
+              <h3>Couleur</h3>
+              <p>Racines ou couleur complète, avec un soin compris.</p>
+              <p class="vedette__prix"><span class="prix-des">dès</span> 65.–</p>
+            </a>
+          </li>
+          <li>
+            <a class="vedette" href="prestations.html#couleur">
+              <h3>Balayage</h3>
+              <p>Des reflets posés à main levée, pour un effet naturel.</p>
+              <p class="vedette__prix"><span class="prix-des">dès</span> 150.–</p>
+            </a>
+          </li>
+        </ul>
+        <p class="lien-suite"><a href="prestations.html">Tous les tarifs&nbsp;<span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4 : l'équipe (une initiale à la place d'une photo) ===== -->
+    <section class="section" aria-labelledby="titre-equipe">
+      <div class="conteneur">
+        <p class="surtitre">L'équipe</p>
+        <h2 id="titre-equipe" class="titre-section">Trois paires de ciseaux.</h2>
+        <ul class="equipe">
+          <li class="membre" style="--teinte-1: #e9a98b; --teinte-2: #8b3a5e;">
+            <span class="membre__pastille" aria-hidden="true">L</span>
+            <div>
+              <h3>Léa</h3>
+              <p>Coupes femme et couleurs.</p>
+            </div>
+          </li>
+          <li class="membre" style="--teinte-1: #b9853f; --teinte-2: #5e3a24;">
+            <span class="membre__pastille" aria-hidden="true">S</span>
+            <div>
+              <h3>Samir</h3>
+              <p>Coupes homme, dégradés et barbe.</p>
+            </div>
+          </li>
+          <li class="membre" style="--teinte-1: #b75c86; --teinte-2: #2a1d25;">
+            <span class="membre__pastille" aria-hidden="true">I</span>
+            <div>
+              <h3>Inès</h3>
+              <p>Balayages, soins et coiffures de fête.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5 : horaires et adresse, sur fond sombre ===== -->
+    <section class="section section--sombre" aria-labelledby="titre-horaires">
+      <div class="conteneur grille-2">
+        <div>
+          <h2 id="titre-horaires" class="titre-section">Horaires</h2>
+          <!-- Une liste de définitions (dl) : parfaite pour des paires jour / horaire -->
+          <dl class="horaires">
+            <div><dt>Lundi</dt><dd class="ferme">Fermé</dd></div>
+            <div><dt>Mardi – Vendredi</dt><dd>9&nbsp;h – 19&nbsp;h</dd></div>
+            <div><dt>Samedi</dt><dd>8&nbsp;h&nbsp;30 – 16&nbsp;h</dd></div>
+            <div><dt>Dimanche</dt><dd class="ferme">Fermé</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2 class="titre-section">Nous trouver</h2>
+          <address class="adresse">
+            Atelier Bise<br>
+            Rue Imaginaire 8<br>
+            1227 Carouge<br>
+            <a href="tel:+41000000000">+41 00 000 00 00</a>
+          </address>
+          <a href="contact.html" class="bouton bouton--clair">Prendre rendez-vous</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE : le même sur les 3 pages ===== -->
+  <footer class="pied">
+    <div class="conteneur pied__contenu">
+      <div>
+        <p class="pied__nom">Atelier Bise</p>
+        <p class="pied__mention">Salon fictif : site réalisé pour un portfolio.</p>
+      </div>
+
+      <!-- Icônes des réseaux sociaux. Sur un vrai site, chaque lien mène au compte du salon ;
+           ici, ce sont des liens d'exemple vers l'accueil de chaque réseau. -->
+      <ul class="reseaux" aria-label="Réseaux sociaux">
+        <li>
+          <a href="https://www.instagram.com/" aria-label="Instagram (lien d'exemple)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/" aria-label="Facebook (lien d'exemple)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.5H9v7h3.5v-7H15l.5-3.5h-3V7.6c0-.6.4-.9 1-.9H15z"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <!-- La signature : la même sur tous les sites (style dans ../signature.css) -->
+      <a class="signature" href="https://lemansiteweb.github.io/">
+        <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+          <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+          <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+          <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+        </svg>
+        <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

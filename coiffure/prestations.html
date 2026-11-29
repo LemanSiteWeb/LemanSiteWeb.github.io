@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prestations et tarifs — Atelier Bise, Carouge</title>
+  <meta name="description" content="Tous les tarifs d'Atelier Bise : coupes femme, homme et enfant, couleurs, balayages et soins. Salon fictif : site de 3 pages réalisé pour un portfolio.">
+
+  <meta name="theme-color" content="#fbf5f2">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prestations et tarifs — Atelier Bise">
+  <meta property="og:description" content="Des prix clairs, avant de vous asseoir. Salon fictif réalisé pour un portfolio.">
+  <meta property="og:image" content="https://lemansiteweb.github.io/coiffure/apercu.jpg">
+  <meta property="og:url" content="https://lemansiteweb.github.io/coiffure/prestations.html">
+
+  <link rel="preload" href="../polices/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../polices/polices.css">
+  <link rel="stylesheet" href="../signature.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE : le même sur les 3 pages, seul aria-current change ===== -->
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="index.html" class="logo">
+        <svg class="logo__marque" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M18 50 C14 30 26 14 42 16 C54 18 54 34 42 36 C34 37 30 29 36 25"/>
+        </svg>
+        Atelier Bise
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="prestations.html" aria-current="page">Prestations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="bouton bouton--petit entete__rdv">Rendez-vous</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===== ACCROCHE ===== -->
+    <section class="accroche accroche--page">
+      <div class="conteneur">
+        <p class="surtitre">Prestations · Tarifs</p>
+        <h1>
+          <span class="ligne">Des prix clairs,</span>
+          <span class="ligne ligne--accent">avant de vous asseoir.</span>
+        </h1>
+        <p class="accroche__texte">
+          Le prix final dépend de la longueur et de l'épaisseur de vos cheveux :
+          il vous est toujours confirmé avant de commencer.
+        </p>
+        <!-- Raccourcis vers chaque catégorie de la page (liens vers les id plus bas) -->
+        <nav class="puces" aria-label="Catégories de prestations">
+          <a href="#femme">Femme</a>
+          <a href="#homme">Homme et enfant</a>
+          <a href="#couleur">Couleur</a>
+          <a href="#soins">Soins</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== LES TARIFS : une carte par catégorie ===== -->
+    <section class="section section--serree" aria-label="Tarifs">
+      <div class="conteneur">
+        <div class="tarifs">
+
+          <!-- L'id "femme" permet d'arriver ici depuis un lien : prestations.html#femme -->
+          <article id="femme" class="carte-tarifs">
+            <h2>Femme</h2>
+            <ul class="tarifs__liste">
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Coupe et brushing, cheveux courts</p>
+                  <p class="tarif__duree">45 min</p>
+                </div>
+                <p class="tarif__prix">68.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Coupe et brushing, cheveux mi-longs</p>
+                  <p class="tarif__duree">1 h</p>
+                </div>
+                <p class="tarif__prix">78.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Coupe et brushing, cheveux longs</p>
+                  <p class="tarif__duree">1 h 15</p>
+                </div>
+                <p class="tarif__prix">88.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Brushing seul</p>
+                  <p class="tarif__duree">30 min</p>
+                </div>
+                <p class="tarif__prix">45.–</p>
+              </li>
+            </ul>
+            <!-- « ?prestation=coupe-femme » : la page Contact lit ce mot et choisit déjà la bonne prestation.
+                 &nbsp; (espace insécable) : la flèche ne passe jamais seule à la ligne. -->
+            <a class="carte-tarifs__lien" href="contact.html?prestation=coupe-femme">Réserver une coupe femme&nbsp;<span aria-hidden="true">→</span></a>
+          </article>
+
+          <article id="homme" class="carte-tarifs">
+            <h2>Homme et enfant</h2>
+            <ul class="tarifs__liste">
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Coupe homme</p>
+                  <p class="tarif__duree">30 min</p>
+                </div>
+                <p class="tarif__prix">45.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Coupe et barbe</p>
+                  <p class="tarif__duree">45 min</p>
+                </div>
+                <p class="tarif__prix">60.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Taille de barbe</p>
+                  <p class="tarif__duree">20 min</p>
+                </div>
+                <p class="tarif__prix">25.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Coupe enfant, jusqu'à 12 ans</p>
+                  <p class="tarif__duree">30 min</p>
+                </div>
+                <p class="tarif__prix">30.–</p>
+              </li>
+            </ul>
+            <a class="carte-tarifs__lien" href="contact.html?prestation=coupe-homme">Réserver une coupe homme ou enfant&nbsp;<span aria-hidden="true">→</span></a>
+          </article>
+
+          <article id="couleur" class="carte-tarifs">
+            <h2>Couleur</h2>
+            <ul class="tarifs__liste">
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Couleur des racines</p>
+                  <p class="tarif__duree">1 h 15, soin compris</p>
+                </div>
+                <p class="tarif__prix">65.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Couleur complète</p>
+                  <p class="tarif__duree">1 h 30, soin compris</p>
+                </div>
+                <p class="tarif__prix"><span class="prix-des">dès</span> 85.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Balayage</p>
+                  <p class="tarif__duree">2 h 30</p>
+                </div>
+                <p class="tarif__prix"><span class="prix-des">dès</span> 150.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Patine après balayage</p>
+                  <p class="tarif__duree">20 min</p>
+                </div>
+                <p class="tarif__prix">35.–</p>
+              </li>
+            </ul>
+            <a class="carte-tarifs__lien" href="contact.html?prestation=couleur">Réserver une couleur ou un balayage&nbsp;<span aria-hidden="true">→</span></a>
+          </article>
+
+          <article id="soins" class="carte-tarifs">
+            <h2>Soins</h2>
+            <ul class="tarifs__liste">
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Soin profond au bac</p>
+                  <p class="tarif__duree">15 min</p>
+                </div>
+                <p class="tarif__prix">25.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Massage du cuir chevelu</p>
+                  <p class="tarif__duree">15 min</p>
+                </div>
+                <p class="tarif__prix">20.–</p>
+              </li>
+              <li class="tarif">
+                <div>
+                  <p class="tarif__nom">Chignon ou coiffure de fête</p>
+                  <p class="tarif__duree">45 min</p>
+                </div>
+                <p class="tarif__prix"><span class="prix-des">dès</span> 70.–</p>
+              </li>
+            </ul>
+            <a class="carte-tarifs__lien" href="contact.html?prestation=soin">Réserver un soin ou une coiffure&nbsp;<span aria-hidden="true">→</span></a>
+          </article>
+
+        </div>
+        <p class="note">Prix en francs suisses, TVA comprise.</p>
+      </div>
+    </section>
+
+    <!-- ===== BON À SAVOIR + l'appel à l'action de la page ===== -->
+    <section class="section section--fond" aria-labelledby="titre-savoir">
+      <div class="conteneur conteneur--etroit">
+        <h2 id="titre-savoir" class="titre-section">Bon à savoir.</h2>
+        <ul class="savoir">
+          <li><strong>Annulation :</strong> gratuite jusqu'à 24&nbsp;h avant le rendez-vous.</li>
+          <li><strong>Première couleur :</strong> un test de tolérance vous est proposé 48&nbsp;h avant.</li>
+          <li><strong>Paiement :</strong> par carte ou en espèces.</li>
+        </ul>
+        <a href="contact.html" class="bouton">Prendre rendez-vous</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE : le même sur les 3 pages ===== -->
+  <footer class="pied">
+    <div class="conteneur pied__contenu">
+      <div>
+        <p class="pied__nom">Atelier Bise</p>
+        <p class="pied__mention">Salon fictif : site réalisé pour un portfolio.</p>
+      </div>
+
+      <ul class="reseaux" aria-label="Réseaux sociaux">
+        <li>
+          <a href="https://www.instagram.com/" aria-label="Instagram (lien d'exemple)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/" aria-label="Facebook (lien d'exemple)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.5H9v7h3.5v-7H15l.5-3.5h-3V7.6c0-.6.4-.9 1-.9H15z"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <a class="signature" href="https://lemansiteweb.github.io/">
+        <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+          <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+          <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+          <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+        </svg>
+        <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

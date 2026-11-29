@@ -1,0 +1,1148 @@
+/* =========================================================
+   ATELIER BISE — feuille de style commune aux 3 pages
+   Salon de coiffure fictif, réalisé pour le portfolio
+   (formule « site de 3 pages »).
+
+   Une seule feuille de style pour les 3 pages : on change
+   une couleur ici, et elle change partout.
+
+   Approche "mobile d'abord" : le style de base vise le
+   téléphone ; les @media en bas du fichier l'adaptent aux
+   tablettes et aux ordinateurs.
+   ========================================================= */
+
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  --couleur-fond: #fbf5f2;          /* crème rosée */
+  --couleur-fond-2: #f4e7e1;        /* rose poudré, pour alterner les sections */
+  --couleur-carte: #ffffff;
+  --couleur-bord: #ead8d0;          /* bordures discrètes des cartes */
+  --couleur-bord-champ: #8c7480;    /* bordure des champs : bien visible sur blanc */
+  --couleur-texte: #2a1d25;         /* prune presque noire */
+  --couleur-texte-doux: #6b5660;    /* gris prune pour les descriptions */
+  --couleur-accent: #8b3a5e;        /* prune framboise : liens, boutons, surtitres */
+  --couleur-accent-fonce: #6e2b49;
+  --couleur-peche: #e9a98b;         /* pêche : seulement dans le décor */
+  --couleur-sombre: #2a1d25;        /* bandeau des horaires et pied de page */
+  --couleur-sur-sombre: #f6ece8;    /* texte sur fond sombre */
+
+  --police-titre: "Fraunces", Georgia, serif;
+  --police-texte: "Inter", Arial, sans-serif;
+
+  --rayon: 18px;                    /* coins arrondis des cartes */
+  --largeur-max: 1120px;            /* largeur maximale du contenu */
+  --ombre: 0 14px 32px rgba(42, 29, 37, 0.10);
+}
+
+
+/* ---------- 2. BASE ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* défilement doux vers les ancres (#couleur, #soins…) */
+  /* L'en-tête reste collé en haut : quand la page saute vers une ancre ou vers le message
+     de confirmation, on garde 130 px libres en haut pour qu'il ne cache rien */
+  scroll-padding-top: 130px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+/* Fraunces en graisse légère (420 au lieu de 600 sur les autres sites) :
+   plus douce, elle va bien à un salon de coiffure */
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 420;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--couleur-accent);
+}
+
+/* Contour bien visible quand on navigue au clavier (touche Tab) */
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+/* Lien « Aller au contenu » : caché en haut, il apparaît au premier appui sur Tab.
+   Il évite aux personnes au clavier de repasser par le menu sur chaque page. */
+.evitement {
+  position: absolute;
+  top: -80px;
+  left: 12px;
+  z-index: 20;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--couleur-accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.evitement:focus {
+  top: 12px;
+}
+
+
+/* ---------- 3. MISE EN PAGE ---------- */
+
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.conteneur--etroit {
+  max-width: 760px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section--fond {
+  background: var(--couleur-fond-2);
+}
+
+.section--sombre {
+  background: var(--couleur-sombre);
+  color: var(--couleur-sur-sombre);
+}
+
+/* Section collée à l'accroche (page Contact) */
+.section--serree {
+  padding-top: 8px;
+}
+
+.surtitre {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--couleur-accent);
+}
+
+.titre-section {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  margin-bottom: 0.8em;
+}
+
+.titre-section--petit {
+  font-size: 1.6rem;
+}
+
+/* Un groupe de mots qui ne se coupe jamais en fin de ligne */
+.insecable {
+  white-space: nowrap;
+}
+
+/* Grille à 2 colonnes (1 seule sur téléphone, voir les @media en bas) */
+.grille-2 {
+  display: grid;
+  gap: 40px;
+}
+
+/* Les listes utilisées comme grilles de cartes : sans puces ni marges */
+.atouts,
+.vedettes,
+.equipe,
+.tarifs__liste,
+.savoir,
+.reseaux {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- 4. BOUTONS ---------- */
+
+.bouton {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 2px solid var(--couleur-accent);
+  border-radius: 999px;           /* forme de pilule, comme sur tous les sites */
+  background: var(--couleur-accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.bouton:hover,
+.bouton:focus-visible {
+  background: var(--couleur-accent-fonce);
+  border-color: var(--couleur-accent-fonce);
+  transform: translateY(-2px);    /* le bouton se soulève un peu */
+}
+
+.bouton--contour {
+  background: transparent;
+  color: var(--couleur-accent);
+}
+
+.bouton--contour:hover,
+.bouton--contour:focus-visible {
+  color: #fff;
+}
+
+.bouton--petit {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+/* Bouton clair, pour les fonds sombres */
+.bouton--clair {
+  background: var(--couleur-sur-sombre);
+  border-color: var(--couleur-sur-sombre);
+  color: var(--couleur-sombre);
+}
+
+.bouton--clair:hover,
+.bouton--clair:focus-visible {
+  background: #fff;
+  border-color: #fff;
+  color: var(--couleur-sombre);
+}
+
+
+/* ---------- 5. EN-TÊTE ET MENU (identiques sur les 3 pages) ---------- */
+
+.entete {
+  position: sticky;                 /* reste collé en haut pendant le défilement */
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 245, 242, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--couleur-bord);
+}
+
+/* Sur téléphone : le logo et le bouton sur la 1re ligne, le menu sur la 2e.
+   grid-template-areas donne un nom à chaque case de la grille. */
+.entete__contenu {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "logo rdv"
+    "nav  nav";
+  align-items: center;
+  gap: 6px 16px;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+.logo {
+  grid-area: logo;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--police-titre);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--couleur-texte);
+  text-decoration: none;
+}
+
+/* La marque du logo : une mèche bouclée, la même que sur la favicon */
+.logo__marque {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--couleur-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.entete__rdv {
+  grid-area: rdv;
+}
+
+.nav {
+  grid-area: nav;
+}
+
+.nav__liste {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 0 -12px;   /* aligne le premier lien avec le logo */
+  padding: 0;
+  list-style: none;
+}
+
+.nav__liste a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav__liste a:hover {
+  background: var(--couleur-fond-2);
+}
+
+/* La page où l'on se trouve : aria-current="page" dans le HTML.
+   Le même attribut sert au style et aux lecteurs d'écran (« page actuelle »). */
+.nav__liste a[aria-current="page"] {
+  color: var(--couleur-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--couleur-peche);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+
+/* ---------- 6. ACCROCHE (haut de chaque page) ---------- */
+
+.accroche {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0 56px;
+  /* Deux halos en dégradé à la place d'une photo : aucun fichier à charger */
+  background:
+    radial-gradient(circle at 88% 10%, rgba(233, 169, 139, 0.42), transparent 42%),
+    radial-gradient(circle at 6% 95%, rgba(139, 58, 94, 0.13), transparent 46%),
+    var(--couleur-fond);
+}
+
+/* Accroche plus courte des pages Prestations et Contact */
+.accroche--page {
+  padding: 40px 0 36px;
+}
+
+.accroche__grille {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+/* La taille suit la largeur de l'écran (5,2 % de la largeur), entre deux limites,
+   pour que chaque moitié du titre tienne sur une ligne dès la tablette */
+.accroche h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+  font-weight: 380;
+  text-wrap: balance;   /* sur téléphone, des lignes de longueur égale plutôt qu'un mot seul */
+}
+
+.accroche--page h1 {
+  font-size: clamp(2.1rem, 6.5vw, 3.7rem);
+}
+
+/* Chaque ligne du titre est un <span class="ligne"> : on peut les animer une par une */
+.accroche h1 .ligne {
+  display: block;
+}
+
+.ligne--accent {
+  color: var(--couleur-accent);
+}
+
+.accroche__texte {
+  max-width: 34em;
+  font-size: 1.1rem;
+  color: var(--couleur-texte-doux);
+}
+
+.accroche__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+
+/* ---------- 7. LE NUANCIER (décor de l'accueil) ----------
+   Sept mèches de couleur pendues à une barre, comme le nuancier
+   d'un coloriste. Tout est en CSS : pas une seule image.
+   Chaque mèche reçoit ses couleurs dans le HTML, par des
+   variables : style="--haut: …; --bas: …; --longueur: …" */
+
+.nuancier {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+/* Les trois traits de vent (la bise), dessinés en SVG derrière les mèches */
+.nuancier__vent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nuancier__vent path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.nuancier__vent path:nth-child(odd) {
+  stroke: var(--couleur-peche);
+}
+
+.nuancier__vent path:nth-child(even) {
+  stroke: var(--couleur-accent);
+  opacity: 0.35;
+}
+
+/* La barre qui tient les mèches */
+.nuancier__barre {
+  position: absolute;
+  top: 26px;
+  left: 4%;
+  right: 4%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(#45333d, #1f151b);
+  box-shadow: 0 6px 14px rgba(42, 29, 37, 0.25);
+}
+
+.nuancier__meches {
+  position: absolute;
+  top: 32px;
+  left: 9%;
+  right: 9%;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meche {
+  width: 11%;
+  height: var(--longueur);
+  /* La forme d'une mèche : étroite en haut, plus large au milieu, en pointe en bas */
+  clip-path: polygon(36% 0, 64% 0, 84% 18%, 97% 52%, 88% 80%, 50% 100%, 12% 80%, 3% 52%, 16% 18%);
+  /* Trois couches, la première est au-dessus :
+     1. de fines lignes claires = les cheveux ;
+     2. une ombre à gauche et un reflet à droite = le volume ;
+     3. la couleur de la mèche, du haut vers le bas. */
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 5px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 35%, rgba(255, 255, 255, 0.22) 62%, transparent 85%),
+    linear-gradient(var(--haut), var(--bas));
+  transform-origin: 50% 0;   /* la mèche pivote depuis la barre, comme si elle y était accrochée */
+}
+
+
+/* ---------- 8. SECTIONS DE L'ACCUEIL ---------- */
+
+/* Les trois habitudes du salon */
+.atouts {
+  display: grid;
+  gap: 20px;
+}
+
+.atout {
+  padding: 26px;
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon);
+}
+
+.atout__icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--couleur-fond-2);
+  color: var(--couleur-accent);
+}
+
+/* Icônes dessinées en SVG : elles prennent la couleur du texte (currentColor) */
+.atout__icone svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.atout h3 {
+  font-size: 1.3rem;
+}
+
+.atout p {
+  margin: 0;
+  color: var(--couleur-texte-doux);
+}
+
+/* Les prestations les plus demandées : des cartes cliquables */
+.vedettes {
+  display: grid;
+  gap: 20px;
+}
+
+.vedette {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon);
+  background: var(--couleur-carte);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.vedette:hover,
+.vedette:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre);
+}
+
+.vedette h3 {
+  font-size: 1.4rem;
+}
+
+.vedette p {
+  color: var(--couleur-texte-doux);
+}
+
+/* margin-top: auto pousse le prix tout en bas de la carte, même si le texte est court.
+   « .vedette .vedette__prix » (deux classes) l'emporte sur « .vedette p » (une classe
+   et une balise) : le prix garde sa couleur sans avoir besoin de !important. */
+.vedette .vedette__prix {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--couleur-bord);
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  color: var(--couleur-accent);
+}
+
+.prix-des {
+  font-family: var(--police-texte);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--couleur-texte-doux);
+}
+
+.lien-suite {
+  margin: 28px 0 0;
+  font-weight: 600;
+}
+
+/* L'équipe : une pastille avec l'initiale à la place d'une photo */
+.equipe {
+  display: grid;
+  gap: 18px;
+}
+
+.membre {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.membre h3 {
+  margin-bottom: 2px;
+  font-size: 1.3rem;
+}
+
+.membre p {
+  margin: 0;
+  color: var(--couleur-texte-doux);
+}
+
+.membre__pastille {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--teinte-1), var(--teinte-2));
+  color: #fff;
+  font-family: var(--police-titre);
+  font-size: 1.7rem;
+}
+
+
+/* ---------- 9. HORAIRES ET ADRESSE ---------- */
+
+.horaires {
+  margin: 0;
+}
+
+.horaires div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(246, 236, 232, 0.18);
+}
+
+.horaires dt {
+  font-weight: 600;
+}
+
+.horaires dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Les jours de fermeture, en plus discret */
+.horaires .ferme {
+  color: #c4aab6;
+}
+
+/* Variante sur fond clair (page Contact) */
+.horaires--clair div {
+  border-bottom-color: var(--couleur-bord);
+}
+
+.horaires--clair .ferme {
+  color: var(--couleur-texte-doux);
+}
+
+.adresse {
+  margin-bottom: 24px;
+  font-style: normal;   /* <address> est en italique par défaut */
+}
+
+.section--sombre a:not(.bouton) {
+  color: var(--couleur-sur-sombre);
+}
+
+
+/* ---------- 10. PAGE PRESTATIONS ---------- */
+
+/* Les raccourcis vers chaque catégorie, en pastilles */
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.puces a {
+  padding: 7px 16px;
+  border: 1px solid var(--couleur-accent);
+  border-radius: 999px;
+  color: var(--couleur-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.puces a:hover,
+.puces a:focus-visible {
+  background: var(--couleur-accent);
+  color: #fff;
+}
+
+.tarifs {
+  display: grid;
+  gap: 24px;
+}
+
+.carte-tarifs {
+  padding: 28px 24px;
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon);
+  background: var(--couleur-carte);
+}
+
+.carte-tarifs h2 {
+  font-size: 1.7rem;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--couleur-peche);
+}
+
+/* Une ligne de tarif : nom et durée à gauche, prix à droite */
+.tarif {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 8px;
+  margin: 0 -8px;
+  border-bottom: 1px dashed var(--couleur-bord);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.tarif:hover {
+  background: var(--couleur-fond);
+}
+
+.tarif__nom {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tarif__duree {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--couleur-texte-doux);
+}
+
+.tarif__prix {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;   /* le prix ne se coupe jamais sur deux lignes */
+}
+
+.carte-tarifs__lien {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.note {
+  margin-top: 28px;
+  font-size: 0.88rem;
+  color: var(--couleur-texte-doux);
+}
+
+.savoir {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.savoir li {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--couleur-carte);
+}
+
+
+/* ---------- 11. PAGE CONTACT ET FORMULAIRE ---------- */
+
+.contact {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+.carte-formulaire {
+  padding: 28px 22px;
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon);
+  background: var(--couleur-carte);
+  box-shadow: var(--ombre);
+}
+
+.formulaire {
+  display: grid;
+  gap: 18px;
+}
+
+.champ {
+  margin: 0;
+  padding: 0;
+  border: 0;   /* le <fieldset> a une bordure par défaut : on l'enlève */
+}
+
+.champ label,
+.champ legend {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.facultatif {
+  font-weight: 400;
+  color: var(--couleur-texte-doux);
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--couleur-bord-champ);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--couleur-texte);
+  font: inherit;   /* les champs prennent la même police que la page */
+}
+
+.champ textarea {
+  resize: vertical;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  outline: 3px solid rgba(139, 58, 94, 0.35);
+  outline-offset: 1px;
+  border-color: var(--couleur-accent);
+}
+
+/* Les choix « Matin / Après-midi… » : de vrais boutons radio, présentés en pastilles */
+.choix__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.champ .choix__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--couleur-bord-champ);
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.choix__option input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--couleur-accent);   /* le rond du bouton radio prend la couleur du site */
+}
+
+/* :has() = « qui contient » : la pastille change de couleur quand son bouton est coché */
+.choix__option:has(input:checked) {
+  border-color: var(--couleur-accent);
+  background: var(--couleur-fond-2);
+  color: var(--couleur-accent);
+}
+
+.choix__option:has(input:focus-visible) {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+/* Le champ piège contre les robots : sorti de l'écran, donc invisible pour un humain.
+   Un robot qui remplit tous les champs le remplit aussi : on sait alors que c'est un robot. */
+.champ-piege {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.formulaire__envoi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.formulaire__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--couleur-texte-doux);
+}
+
+/* Message affiché à la place du formulaire après l'envoi (voir le script de contact.html) */
+.confirmation-envoi {
+  margin: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--couleur-accent);
+  border-radius: 12px;
+  background: var(--couleur-fond-2);
+  font-weight: 500;
+}
+
+/* La colonne d'informations à côté du formulaire */
+.infos {
+  padding: 4px 4px 0;
+}
+
+.infos h2 {
+  margin-top: 28px;
+  font-size: 1.35rem;
+}
+
+.infos h2:first-child {
+  margin-top: 0;
+}
+
+.infos p {
+  color: var(--couleur-texte-doux);
+}
+
+
+/* ---------- 12. PIED DE PAGE (identique sur les 3 pages) ---------- */
+
+/* Un ton plus foncé que le bandeau des horaires, et un fin trait au-dessus :
+   sur l'accueil, les deux fonds sombres ne se confondent pas */
+.pied {
+  padding: 36px 0;
+  border-top: 1px solid rgba(246, 236, 232, 0.12);
+  background: #1f151b;
+  color: #cdbbc3;
+  font-size: 0.9rem;
+  /* Couleur de la vague du poinçon (voir ../signature.css) */
+  --signature-accent: var(--couleur-peche);
+}
+
+.pied p {
+  margin: 0;
+}
+
+.pied__nom {
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  color: var(--couleur-sur-sombre);
+}
+
+.pied .pied__mention {
+  margin-top: 4px;
+  color: #ad97a1;
+}
+
+.pied__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+/* Les icônes des réseaux sociaux */
+.reseaux {
+  display: flex;
+  gap: 10px;
+}
+
+.reseaux a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(246, 236, 232, 0.3);
+  border-radius: 50%;
+  color: var(--couleur-sur-sombre);
+  transition: background 0.2s, color 0.2s;
+}
+
+.reseaux a:hover,
+.reseaux a:focus-visible {
+  background: var(--couleur-sur-sombre);
+  color: var(--couleur-sombre);
+}
+
+.reseaux svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pied :focus-visible {
+  outline-color: var(--couleur-peche);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   Toutes sont rangées dans « prefers-reduced-motion: no-preference » :
+   si la personne a demandé moins d'animations dans son système,
+   aucune ne se lance. Et toutes s'arrêtent seules en moins de
+   5 secondes : pas besoin de bouton pause.
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Sur chaque page, le titre se dévoile de gauche à droite, comme un coup de peigne */
+  .accroche h1 .ligne {
+    animation: devoile 0.9s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  .accroche h1 .ligne + .ligne {
+    animation-delay: 0.15s;
+  }
+
+  /* 2. Sur l'accueil, la bise souffle : les trois traits se dessinent… */
+  .nuancier__vent path {
+    stroke-dasharray: 100;   /* pathLength="100" dans le HTML : chaque trait mesure 100 */
+    animation: souffle 1s ease-out both;
+  }
+
+  .nuancier__vent path:nth-child(2) { animation-delay: 0.12s; }
+  .nuancier__vent path:nth-child(3) { animation-delay: 0.24s; }
+
+  /* …puis les mèches se balancent et ralentissent jusqu'à s'arrêter (3,6 s) */
+  .meche {
+    animation: balance 3.6s ease-in-out 0.45s both;
+  }
+
+  .meche:nth-child(2) { animation-delay: 0.5s; }
+  .meche:nth-child(3) { animation-delay: 0.55s; }
+  .meche:nth-child(4) { animation-delay: 0.6s; }
+  .meche:nth-child(5) { animation-delay: 0.65s; }
+  .meche:nth-child(6) { animation-delay: 0.7s; }
+  .meche:nth-child(7) { animation-delay: 0.75s; }
+}
+
+/* Les marges négatives de inset() laissent dépasser les jambages (j, g, p)
+   au lieu de les couper */
+@keyframes devoile {
+  from { clip-path: inset(-20% 100% -30% 0); }
+  to   { clip-path: inset(-20% -5% -30% 0); }
+}
+
+@keyframes souffle {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Un balancement amorti : chaque aller-retour est plus petit que le précédent */
+@keyframes balance {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(7deg); }
+  35%  { transform: rotate(-5deg); }
+  55%  { transform: rotate(3deg); }
+  75%  { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Moins d'animations demandé : on coupe aussi les petites transitions de survol */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================================
+   ADAPTATION AUX GRANDS ÉCRANS
+   ========================================================= */
+
+/* Tablette et plus : 768 px de large ou davantage */
+@media (min-width: 768px) {
+  .section {
+    padding: 96px 0;
+  }
+
+  .section--serree {
+    padding-top: 8px;
+  }
+
+  /* L'en-tête tient sur une seule ligne : logo, menu, bouton */
+  .entete__contenu {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav rdv";
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .nav {
+    justify-self: end;
+  }
+
+  .nav__liste {
+    margin: 0;
+  }
+
+  .accroche {
+    padding: 80px 0 96px;
+  }
+
+  .accroche--page {
+    padding: 64px 0 48px;
+  }
+
+  /* Le texte à gauche (plus large), le nuancier à droite */
+  .accroche__grille {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 48px;
+  }
+
+  .nuancier {
+    max-width: 420px;
+    height: 340px;
+  }
+
+  .grille-2,
+  .tarifs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carte-tarifs {
+    padding: 32px;
+  }
+
+  .carte-formulaire {
+    padding: 36px;
+  }
+
+  /* Formulaire sur 2 colonnes ; les champs « larges » prennent toute la ligne */
+  .formulaire {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .champ--large {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ordinateur : 1024 px et plus */
+@media (min-width: 1024px) {
+  .atouts,
+  .vedettes,
+  .equipe {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Le formulaire plus large que la colonne d'informations */
+  .contact {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 48px;
+  }
+
+  .infos {
+    padding-top: 36px;
+  }
+}
