@@ -1060,6 +1060,22 @@ a {
    ADAPTATION AUX GRANDS ÉCRANS
    ========================================================= */
 
+/* Très petits téléphones (moins de 360 px de large) : on resserre l'en-tête
+   pour que « Atelier Bise » tienne sur une seule ligne à côté du bouton */
+@media (max-width: 359px) {
+  .entete__contenu {
+    column-gap: 10px;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+  }
+
+  .entete__rdv {
+    padding: 7px 14px;
+  }
+}
+
 /* Tablette et plus : 768 px de large ou davantage */
 @media (min-width: 768px) {
   .section {
