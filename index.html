@@ -77,7 +77,7 @@
     .projets {
       display: grid;
       gap: 24px;
-      padding-bottom: 72px;
+      padding-bottom: 48px;
     }
 
     @media (min-width: 720px) {
@@ -104,16 +104,15 @@
 
     /* Aperçu coloré qui rappelle les couleurs du projet */
     .apercu {
-      height: 120px;
+      aspect-ratio: 2 / 1;
       margin-bottom: 20px;
       border-radius: 8px;
     }
 
+    /* Une vraie capture de la page du restaurant */
     .apercu--restaurant {
-      background:
-        radial-gradient(circle at 80% 25%, rgba(47, 93, 80, 0.35), transparent 60%),
-        radial-gradient(circle at 15% 85%, rgba(214, 170, 110, 0.45), transparent 55%),
-        #faf7f2;
+      background: url("restaurant/vignette.jpg") left center / cover;
+      border: 1px solid #e3e1db;
     }
 
     /* Le festival : un coucher de soleil sur le lac, en trois couches.
@@ -121,7 +120,7 @@
     .apercu--festival {
       background:
         linear-gradient(to bottom, transparent 64%, #23303f 64%, #0e1b24),          /* le lac */
-        radial-gradient(circle at 72% 64%, #fff0c0, #ffc95c 22px, #ff8a55 33px, transparent 34px), /* le soleil */
+        radial-gradient(circle at 72% 64%, #fff0c0, #ffc95c 28px, #ff8a55 42px, transparent 43px), /* le soleil */
         linear-gradient(to bottom, #0e1b24, #3a2c44 34%, #d46a50 56%, #ffb46e 64%); /* le ciel */
     }
 
@@ -152,6 +151,38 @@
       font-weight: 500;
       color: #3d5a80;
     }
+
+    .offre {
+      max-width: 36em;
+      margin: 20px 0 0;
+      font-weight: 600;
+    }
+
+    /* Le bouton vers le service : pilule, comme sur les autres sites */
+    .bouton {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 26px;
+      border: 2px solid #3d5a80;
+      border-radius: 999px;
+      background: #3d5a80;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .bouton:hover,
+    .bouton:focus-visible {
+      background: #2c4361;
+      border-color: #2c4361;
+    }
+
+    .suite {
+      padding-bottom: 72px;
+      text-align: center;
+    }
+
+    .suite p { margin: 0; }
 
     footer {
       padding: 24px 0;
@@ -187,6 +218,8 @@
         des événements, des clubs et des associations : programme, horaires,
         adresse, présentation et un moyen simple de vous contacter.
       </p>
+      <p class="offre">Votre page d'accueil sur mesure dès 80 $, livrée en 3 jours.</p>
+      <a class="bouton" href="https://www.fiverr.com/lemansiteweb/build-a-responsive-html-css-landing-page-for-your-website">Commander sur Fiverr</a>
     </div>
   </header>
 
@@ -214,6 +247,11 @@
           <li>Mobile</li>
         </ul>
       </a>
+    </div>
+
+    <div class="suite">
+      <p>Un projet de page web ? Décrivez-le-moi sur Fiverr.</p>
+      <a class="bouton" href="https://www.fiverr.com/lemansiteweb/build-a-responsive-html-css-landing-page-for-your-website">Commander sur Fiverr</a>
     </div>
   </main>
 
