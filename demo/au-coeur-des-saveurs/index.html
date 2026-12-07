@@ -5,207 +5,351 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Maquette de prospection : Google ne doit pas la référencer -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Au Cœur des Saveurs — maquette LemanSiteWeb</title>
+  <title>Au Cœur des Saveurs : maquette</title>
   <meta name="description" content="Maquette proposée par LemanSiteWeb. Ce n'est pas le site officiel d'Au Cœur des Saveurs.">
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../polices/polices.css">
-  <link rel="stylesheet" href="../../signature.css">
-  <link rel="stylesheet" href="../demo.css">
+  <meta name="theme-color" content="#2a302d">
   <style>
-    /* Palette de cette maquette : croûte dorée, crème, framboise */
-    :root {
-      --fond: #fbf6ee;
-      --fond-2: #f3e8d6;
-      --texte: #2e231b;
-      --texte-doux: #6e5f52;
-      --accent: #a24a2a;
-      --accent-fonce: #7f3820;
-      --sombre: #2e1f17;
-      --halo-1: rgba(214, 150, 70, 0.30);
-      --halo-2: rgba(190, 60, 90, 0.20);
+    /* Direction : l'ardoise de la boulangerie.
+       Toute la page est le tableau noir où l'on écrit les horaires à la craie.
+       Une seule couleur vive, le jaune beurre, réservée à « ouvert ». */
+
+    /* Polices copiées dans le site (licence SIL OFL), rien chargé chez Google */
+    @font-face {
+      font-family: "Alegreya";
+      src: url("../../polices/alegreya.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
     }
+    @font-face {
+      font-family: "Alegreya Sans";
+      src: url("../../polices/alegreya-sans-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alegreya Sans";
+      src: url("../../polices/alegreya-sans-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ardoise: #2a302d;      /* le tableau */
+      --ardoise-2: #333a36;    /* zone un peu plus claire */
+      --cadre: #6b5440;        /* le bois du cadre */
+      --craie: #eeebe3;        /* texte principal */
+      --craie-douce: #b8bcb4;  /* texte secondaire (contraste 7:1 sur l'ardoise) */
+      --trait: rgba(238, 235, 227, 0.22); /* traits de craie */
+      --beurre: #f3cd5a;       /* ouvert, liens actifs */
+      --titre: "Alegreya", Georgia, serif;
+      --texte: "Alegreya Sans", "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      background: var(--ardoise);
+      color: var(--craie);
+      font-family: var(--texte);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      scrollbar-color: var(--cadre) var(--ardoise);
+    }
+    a[href^="tel:"] { white-space: nowrap; }
+    ::selection { background: var(--beurre); color: var(--ardoise); }
+    a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--beurre); }
+    :focus-visible { outline: 2px solid var(--beurre); outline-offset: 3px; border-radius: 2px; }
+
+    .page { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ---- Bandeau de maquette ---- */
+    .maquette {
+      background: var(--craie);
+      color: var(--ardoise);
+      font-size: 0.875rem;
+      padding: 0.6rem 0;
+    }
+    .maquette p { margin: 0; }
+
+    /* ---- En-tête : le nom écrit en haut du tableau ---- */
+    .tete { padding: 2.5rem 0 1.5rem; }
+    .tete h1 {
+      font-family: var(--titre);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 9vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.75rem;
+    }
+    .tete p { margin: 0; max-width: 34rem; color: var(--craie-douce); font-size: 1.125rem; }
+    .tete strong { color: var(--craie); font-weight: 700; }
+
+    /* ---- L'ardoise des boutiques : le cœur de la page ---- */
+    .tableau {
+      border: 10px solid var(--cadre);
+      border-radius: 4px;
+      background: var(--ardoise-2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      padding: 1.25rem 1.25rem 0.5rem;
+      margin-bottom: 4rem;
+    }
+    .tableau h2 {
+      font-family: var(--titre);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      margin: 0 0 0.25rem;
+    }
+    .tableau__aide { margin: 0 0 1rem; color: var(--craie-douce); }
+    .tableau__aide span { color: var(--craie); }
+
+    .boutiques { list-style: none; margin: 0; padding: 0; }
+    .boutique {
+      display: grid;
+      gap: 0.35rem 1.5rem;
+      padding: 1.1rem 0;
+      border-top: 2px dashed var(--trait);
+    }
+    .boutique h3 {
+      font-family: var(--titre);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .boutique h3 small {
+      font-family: var(--texte);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--craie-douce);
+    }
+    .statut { margin: 0; font-weight: 700; color: var(--craie-douce); }
+    .statut.est-ouvert { color: var(--beurre); }
+    .rue, .horaires { margin: 0; color: var(--craie-douce); }
+    .horaires { font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0.25rem 0 0; }
+    .actions a { font-weight: 700; padding: 0.35rem 0; }
+    .actions a.tel { text-decoration-color: var(--beurre); text-decoration-thickness: 2px; }
+
+    @media (min-width: 46rem) {
+      .tableau { padding: 1.75rem 2rem 0.75rem; }
+      .boutique { grid-template-columns: 13rem 1fr; align-items: baseline; }
+      .boutique > :not(h3) { grid-column: 2; }
+      .boutique h3 { grid-row: 1 / span 4; }
+    }
+
+    /* ---- Au comptoir : écrit comme un menu au tableau ---- */
+    .comptoir { padding: 0 0 4rem; }
+    .comptoir h2, .tea h2 {
+      font-family: var(--titre);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 6vw, 2.6rem);
+      line-height: 1.1;
+      margin: 0 0 1.25rem;
+    }
+    .menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.5rem; }
+    .menu li { padding: 0.8rem 0; border-bottom: 1px solid var(--trait); }
+    .menu b { font-family: var(--titre); font-size: 1.3rem; font-weight: 700; display: block; }
+    .menu span { color: var(--craie-douce); }
+    @media (min-width: 46rem) { .menu { grid-template-columns: 1fr 1fr; } }
+
+    /* ---- Tea-room de Gland ---- */
+    .tea {
+      border-top: 2px dashed var(--trait);
+      padding: 3rem 0 4rem;
+      display: grid;
+      gap: 1rem 3rem;
+    }
+    .tea p { margin: 0; max-width: 36rem; font-size: 1.125rem; }
+    .tea .emily { font-family: var(--titre); font-style: italic; font-size: 1.5rem; line-height: 1.3; color: var(--beurre); }
+    @media (min-width: 46rem) { .tea { grid-template-columns: 1fr 1.3fr; align-items: start; } }
+
+    /* ---- Pied ---- */
+    .pied {
+      border-top: 10px solid var(--cadre);
+      padding: 2rem 0 2.5rem;
+      color: var(--craie-douce);
+      font-size: 0.95rem;
+    }
+    .pied p { margin: 0 0 0.4rem; }
+    .pied strong { color: var(--craie); }
   </style>
 </head>
 <body>
 
-  <div class="bandeau-maquette">
-    <div class="conteneur">
-      <strong>Maquette proposée par LemanSiteWeb</strong>. Ce n'est pas le site officiel d'Au Cœur des Saveurs.
-      Textes et horaires repris de votre site actuel, à valider.
+  <div class="maquette">
+    <div class="page">
+      <p><strong>Maquette proposée par LemanSiteWeb</strong>, ce n'est pas le site officiel d'Au Cœur des Saveurs. Textes et horaires repris de votre site actuel, à valider.</p>
     </div>
   </div>
 
-  <header class="entete">
-    <div class="conteneur entete__contenu">
-      <a href="#accueil" class="logo">Au Cœur des Saveurs</a>
-      <nav aria-label="Navigation principale">
-        <ul class="nav">
-          <li class="nav__lien"><a href="#produits">Au comptoir</a></li>
-          <li class="nav__lien"><a href="#tea-room">Tea-room</a></li>
-          <li><a href="#boutiques" class="bouton bouton--petit">Nos boutiques</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="tete page">
+    <h1>Au Cœur des Saveurs</h1>
+    <p><strong>Sophie et Daniel Baumgartner</strong>, artisans boulangers. Six boutiques entre le lac et le Jura, et ce qui est ouvert en ce moment.</p>
   </header>
 
-  <main>
+  <main class="page">
 
-    <!-- ===== ACCROCHE ===== -->
-    <section id="accueil" class="accroche">
-      <div class="conteneur">
-        <p class="surtitre">Boulangerie · Pâtisserie · La Côte</p>
-        <h1>Le pain du matin,<br>près de chez vous.</h1>
-        <p class="accroche__texte">
-          Six boutiques entre le lac et le Jura.
-        </p>
-        <div class="accroche__boutons">
-          <a href="#boutiques" class="bouton">Trouver ma boutique</a>
-        </div>
-      </div>
+    <!-- ===== L'ARDOISE : statut calculé en direct, horaires, appel, itinéraire ===== -->
+    <section class="tableau" id="boutiques" aria-labelledby="titre-boutiques">
+      <h2 id="titre-boutiques">Nos boutiques</h2>
+      <p class="tableau__aide" id="maintenant">Horaires de la semaine.</p>
+
+      <ul class="boutiques">
+        <li class="boutique" data-horaires="">
+          <h3>Nyon</h3>
+          <p class="statut">Horaires à confirmer</p>
+          <p class="rue">Rue de la Gare 4, 1260 Nyon</p>
+          <p class="actions">
+            <a class="tel" href="tel:+41223612647">Appeler le 022 361 26 47</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Gare+4+1260+Nyon">Itinéraire</a>
+          </p>
+        </li>
+
+        <li class="boutique" data-horaires="360-1110|360-1110|360-1110|360-1110|360-1110|390-1020|420-810">
+          <h3>Gland <small>tea-room</small></h3>
+          <p class="statut"></p>
+          <p class="rue">Nouveaux locaux, 200 m plus haut (adresse à compléter)</p>
+          <p class="horaires">Lun–ven 6 h–18 h 30 · sam 6 h 30–17 h · dim 7 h–13 h 30</p>
+          <p class="actions"><a href="#tea-room">Le tea-room et les crêpes</a></p>
+        </li>
+
+        <li class="boutique" data-horaires="360-1110|360-1110|360-1110|360-1110|360-1110|390-1020|420-810">
+          <h3>Crassier <small>tea-room</small></h3>
+          <p class="statut"></p>
+          <p class="rue">Route de Nyon 1A, 1263 Crassier</p>
+          <p class="horaires">Lun–ven 6 h–18 h 30 · sam 6 h 30–17 h · dim 7 h–13 h 30</p>
+          <p class="actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=Route+de+Nyon+1A+1263+Crassier">Itinéraire</a>
+          </p>
+        </li>
+
+        <li class="boutique" data-horaires="360-1140|360-1140|360-1140|360-1140|360-1140|390-1020|420-810">
+          <h3>Préverenges</h3>
+          <p class="statut"></p>
+          <p class="rue">Route d'Yverdon 19, 1028 Préverenges</p>
+          <p class="horaires">Lun–ven 6 h–19 h · sam 6 h 30–17 h · dim 7 h–13 h 30</p>
+          <p class="actions">
+            <a class="tel" href="tel:+41218012562">Appeler le 021 801 25 62</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Route+d%27Yverdon+19+1028+Pr%C3%A9verenges">Itinéraire</a>
+          </p>
+        </li>
+
+        <li class="boutique" data-horaires="390-1110|390-1110|390-1110|390-1110|390-1110|420-1020|420-810">
+          <h3>Gimel</h3>
+          <p class="statut"></p>
+          <p class="rue">Rue Billard 13, 1188 Gimel</p>
+          <p class="horaires">Lun–ven 6 h 30–18 h 30 · sam 7 h–17 h · dim 7 h–13 h 30</p>
+          <p class="actions">
+            <a class="tel" href="tel:+41215650465">Appeler le 021 565 04 65</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rue+Billard+13+1188+Gimel">Itinéraire</a>
+          </p>
+        </li>
+
+        <li class="boutique" data-horaires="390-780,1020-1140|390-780,1020-1140|390-780,1020-1140|390-780,1020-1140|390-780,1020-1140|420-780|420-720">
+          <h3>Luins</h3>
+          <p class="statut"></p>
+          <p class="rue">Route du Vernay 13, 1184 Luins</p>
+          <p class="horaires">Lun–ven 6 h 30–13 h et 17 h–19 h · sam 7 h–13 h · dim 7 h–12 h</p>
+          <p class="actions">
+            <a class="tel" href="tel:+41223647038">Appeler le 022 364 70 38</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Route+du+Vernay+13+1184+Luins">Itinéraire</a>
+          </p>
+        </li>
+      </ul>
     </section>
 
-    <!-- ===== BOUTIQUES : le cœur de la page ===== -->
-    <section id="boutiques" class="section section--alt">
-      <div class="conteneur">
-        <h2 class="titre-section">Nos boutiques</h2>
-
-        <div class="grille grille--3">
-
-          <article class="carte adresse">
-            <h3>Nyon</h3>
-            <p class="adresse__rue">Rue de la Gare 4, 1260 Nyon</p>
-            <span class="a-confirmer">Horaires à compléter</span>
-            <div class="adresse__actions">
-              <a class="bouton bouton--petit" href="tel:+41223612647">Appeler</a>
-              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Gare+4+1260+Nyon">Itinéraire</a>
-            </div>
-          </article>
-
-          <article class="carte adresse">
-            <h3>Gland · tea-room</h3>
-            <p class="adresse__rue">Nouveaux locaux, 200 m plus haut · adresse à compléter</p>
-            <table class="horaires">
-              <tr><th>Lundi – vendredi</th><td>6 h 00 – 18 h 30</td></tr>
-              <tr><th>Samedi</th><td>6 h 30 – 17 h 00</td></tr>
-              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
-            </table>
-            <div class="adresse__actions">
-              <a class="bouton bouton--petit bouton--secondaire" href="#tea-room">Le tea-room</a>
-            </div>
-          </article>
-
-          <article class="carte adresse">
-            <h3>Crassier · tea-room</h3>
-            <p class="adresse__rue">Route de Nyon 1A, 1263 Crassier</p>
-            <table class="horaires">
-              <tr><th>Lundi – vendredi</th><td>6 h 00 – 18 h 30</td></tr>
-              <tr><th>Samedi</th><td>6 h 30 – 17 h 00</td></tr>
-              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
-            </table>
-            <div class="adresse__actions">
-              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+de+Nyon+1A+1263+Crassier">Itinéraire</a>
-            </div>
-          </article>
-
-          <article class="carte adresse">
-            <h3>Préverenges</h3>
-            <p class="adresse__rue">Route d'Yverdon 19, 1028 Préverenges</p>
-            <table class="horaires">
-              <tr><th>Lundi – vendredi</th><td>6 h 00 – 19 h 00</td></tr>
-              <tr><th>Samedi</th><td>6 h 30 – 17 h 00</td></tr>
-              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
-            </table>
-            <div class="adresse__actions">
-              <a class="bouton bouton--petit" href="tel:+41218012562">Appeler</a>
-              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+d%27Yverdon+19+1028+Pr%C3%A9verenges">Itinéraire</a>
-            </div>
-          </article>
-
-          <article class="carte adresse">
-            <h3>Gimel</h3>
-            <p class="adresse__rue">Rue Billard 13, 1188 Gimel</p>
-            <table class="horaires">
-              <tr><th>Lundi – vendredi</th><td>6 h 30 – 18 h 30</td></tr>
-              <tr><th>Samedi</th><td>7 h 00 – 17 h 00</td></tr>
-              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
-            </table>
-            <div class="adresse__actions">
-              <a class="bouton bouton--petit" href="tel:+41215650465">Appeler</a>
-              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Rue+Billard+13+1188+Gimel">Itinéraire</a>
-            </div>
-          </article>
-
-          <article class="carte adresse">
-            <h3>Luins</h3>
-            <p class="adresse__rue">Route du Vernay 13, 1184 Luins</p>
-            <table class="horaires">
-              <tr><th>Lundi – vendredi</th><td>6 h 30 – 13 h 00<br>17 h 00 – 19 h 00</td></tr>
-              <tr><th>Samedi</th><td>7 h 00 – 13 h 00</td></tr>
-              <tr><th>Dimanche</th><td>7 h 00 – 12 h 00</td></tr>
-            </table>
-            <div class="adresse__actions">
-              <a class="bouton bouton--petit" href="tel:+41223647038">Appeler</a>
-              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+du+Vernay+13+1184+Luins">Itinéraire</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PRODUITS ===== -->
-    <section id="produits" class="section">
-      <div class="conteneur">
-        <h2 class="titre-section">Au comptoir</h2>
-        <ul class="rangs rangs--simple">
-          <li><h3>Pains et viennoiseries</h3><p>Chaque matin, dans toutes les boutiques.</p></li>
-          <li><h3>Pâtisseries</h3><p>Tartes, entremets et douceurs du jour.</p></li>
-          <li><h3>Chocolats et confiseries</h3><p>Faits maison.</p></li>
-          <li><h3>Sans gluten</h3><p>Pains et muffins, tous les jours.</p></li>
-          <li><h3>Service traiteur</h3><p>Apéritifs et fêtes, sur commande en boutique.</p></li>
-          <li><h3>Bûches de Noël</h3><p>À commander dans votre boutique.</p></li>
-        </ul>
-      </div>
+    <!-- ===== AU COMPTOIR ===== -->
+    <section class="comptoir" id="comptoir">
+      <h2>Au comptoir</h2>
+      <ul class="menu">
+        <li><b>Pains et viennoiseries</b><span>Chaque matin, dans toutes les boutiques.</span></li>
+        <li><b>Pâtisseries</b><span>Tartes, entremets et douceurs du jour.</span></li>
+        <li><b>Chocolats et confiseries</b><span>Faits maison.</span></li>
+        <li><b>Sans gluten</b><span>Pains et muffins, tous les jours.</span></li>
+        <li><b>Service traiteur</b><span>Apéritifs et fêtes, sur commande en boutique.</span></li>
+        <li><b>Bûches de Noël</b><span>À commander dans votre boutique.</span></li>
+      </ul>
     </section>
 
     <!-- ===== TEA-ROOM ===== -->
-    <section id="tea-room" class="section section--alt">
-      <div class="conteneur">
-        <div class="encadre">
-          <h2>Le tea-room de Gland</h2>
-          <p>
-            Salades, lasagnes, quiches et sandwiches, et surtout des galettes de sarrasin
-            bretonnes et des crêpes sucrées préparées minute par Emily, notre maître crêpière.
-          </p>
-          <a href="#boutiques" class="bouton">Horaires de Gland</a>
-        </div>
+    <section class="tea" id="tea-room">
+      <h2>Le tea-room de Gland</h2>
+      <div>
+        <p class="emily">Galettes de sarrasin bretonnes et crêpes sucrées, préparées minute par Emily, notre maître crêpière.</p>
+        <p>Et aussi des salades, des lasagnes, des quiches et des sandwiches, à midi comme au goûter.</p>
       </div>
     </section>
 
   </main>
 
   <footer class="pied">
-    <div class="conteneur">
-      <p class="pied__ligne"><strong>Au Cœur des Saveurs</strong> · Sophie et Daniel Baumgartner, artisans boulangers</p>
-      <p class="pied__ligne"><a href="mailto:info@au-coeur-des-saveurs.ch">info@au-coeur-des-saveurs.ch</a></p>
-      <div class="pied__note">
-        <span>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</span>
-        <a class="signature" href="https://lemansiteweb.github.io/">
-          <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
-            <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
-            <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
-            <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
-          </svg>
-          <span>Site conçu par <strong>LemanSiteWeb</strong></span>
-        </a>
-      </div>
+    <div class="page">
+      <p><strong>Au Cœur des Saveurs</strong>, Sophie et Daniel Baumgartner, artisans boulangers</p>
+      <p><a href="mailto:info@au-coeur-des-saveurs.ch">info@au-coeur-des-saveurs.ch</a></p>
+      <p>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</p>
     </div>
   </footer>
 
-  <!-- Sur téléphone : le bouton principal reste sous le pouce -->
-  <div class="barre-mobile">
-    <a href="#boutiques" class="bouton">Trouver ma boutique</a>
-  </div>
+  <script>
+    /* Calcule pour chaque boutique si elle est ouverte maintenant (heure de Suisse).
+       data-horaires : 7 jours, du lundi au dimanche, séparés par « | ».
+       Chaque jour : plages en minutes depuis minuit, « début-fin », séparées par des virgules. */
+    (function () {
+      var maintenant = new Date();
+      var parts = new Intl.DateTimeFormat("fr-CH", {
+        timeZone: "Europe/Zurich", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(maintenant);
+      var val = {};
+      parts.forEach(function (p) { val[p.type] = p.value; });
+      var jours = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."];
+      var jour = jours.indexOf(val.weekday);
+      var minute = parseInt(val.hour, 10) * 60 + parseInt(val.minute, 10);
+      if (jour < 0) return; // format inattendu : on garde les horaires écrits
+
+      function heure(m) {
+        var h = Math.floor(m / 60), mn = m % 60;
+        return h + " h" + (mn ? " " + (mn < 10 ? "0" : "") + mn : "");
+      }
+      function plages(texte) {
+        return texte ? texte.split(",").map(function (p) {
+          var x = p.split("-"); return [+x[0], +x[1]];
+        }) : [];
+      }
+
+      var nomsJours = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+      document.getElementById("maintenant").innerHTML =
+        "Nous sommes <span>" + nomsJours[jour] + ", " + heure(minute) + "</span>.";
+
+      document.querySelectorAll(".boutique").forEach(function (b) {
+        var semaine = b.getAttribute("data-horaires");
+        if (!semaine) return;
+        var j = semaine.split("|").map(plages);
+        var statut = b.querySelector(".statut");
+        var aujourdhui = j[jour];
+
+        for (var i = 0; i < aujourdhui.length; i++) {
+          if (minute >= aujourdhui[i][0] && minute < aujourdhui[i][1]) {
+            statut.textContent = "Ouvert jusqu'à " + heure(aujourdhui[i][1]);
+            statut.classList.add("est-ouvert");
+            return;
+          }
+          if (minute < aujourdhui[i][0]) {
+            statut.textContent = "Fermé, ouvre à " + heure(aujourdhui[i][0]);
+            return;
+          }
+        }
+        var demain = j[(jour + 1) % 7];
+        statut.textContent = demain.length
+          ? "Fermé, ouvre demain à " + heure(demain[0][0])
+          : "Fermé";
+      });
+    })();
+  </script>
 
 </body>
 </html>

@@ -5,129 +5,276 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Maquette de prospection : Google ne doit pas la référencer -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Garage D. Ducret — maquette LemanSiteWeb</title>
+  <title>Garage D. Ducret : maquette</title>
   <meta name="description" content="Maquette proposée par LemanSiteWeb. Ce n'est pas le site officiel du Garage D. Ducret.">
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../polices/polices.css">
-  <link rel="stylesheet" href="../../signature.css">
-  <link rel="stylesheet" href="../demo.css">
+  <meta name="theme-color" content="#f3f4f1">
   <style>
-    /* Palette de cette maquette : anthracite, gris béton, jaune signal */
+    /* Direction : le bon de travaux de l'atelier.
+       La page est la fiche qu'on remplit au comptoir : filets noirs, cases à cocher,
+       et le numéro de téléphone surligné au feutre jaune. */
+
+    /* Polices copiées dans le site (licence SIL OFL), rien chargé chez Google */
+    @font-face { font-family: "Barlow Condensed"; src: url("../../polices/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("../../polices/barlow-condensed-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Barlow"; src: url("../../polices/barlow-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Barlow"; src: url("../../polices/barlow-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
     :root {
-      --fond: #f5f5f2;
-      --fond-2: #e9e9e4;
-      --texte: #1d1f22;
-      --texte-doux: #5c6066;
-      --accent: #b0570a;
-      --accent-fonce: #8a4307;
-      --sombre: #1b1e22;
-      --halo-1: rgba(240, 170, 30, 0.30);
-      --halo-2: rgba(70, 90, 110, 0.22);
+      --papier: #f3f4f1;     /* papier de la fiche */
+      --ligne: #c9d3dc;      /* filets bleu pâle entre les lignes du bon */
+      --encre: #1b1e21;      /* texte */
+      --encre-douce: #4a5159;/* texte secondaire (contraste 7.6:1) */
+      --feutre: #ffd21f;     /* surligneur jaune */
+      --bleu: #1f4e8c;       /* le stylo bleu des cases cochées */
+      --titre: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --texte: "Barlow", "Segoe UI", sans-serif;
+      --pas: 2rem;           /* hauteur d'une ligne du papier */
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #d9dcd8;
+      color: var(--encre);
+      font-family: var(--texte);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    a[href^="tel:"] { white-space: nowrap; }
+    ::selection { background: var(--feutre); color: var(--encre); }
+    a { color: inherit; text-underline-offset: 0.18em; }
+    :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+
+    /* ---- Bandeau de maquette ---- */
+    .maquette { background: var(--encre); color: #e6e8e4; font-size: 0.875rem; padding: 0.6rem 1.25rem; }
+    .maquette p { margin: 0 auto; max-width: 52rem; }
+
+    /* ---- La fiche : une feuille de papier ligné posée sur le comptoir ---- */
+    .fiche {
+      max-width: 52rem;
+      margin: 0 auto;
+      background-color: var(--papier);
+      box-shadow: 0 6px 20px rgba(27, 30, 33, 0.18);
+    }
+    @media (min-width: 52rem) { .fiche { margin: 2rem auto 3rem; } }
+
+    /* ---- En-tête de la fiche ---- */
+    .tete {
+      background: var(--papier);
+      border-bottom: 3px solid var(--encre);
+      padding: 1.5rem 1.25rem 1.25rem;
+      display: grid;
+      gap: 0.75rem 2rem;
+    }
+    .tete h1 {
+      font-family: var(--titre);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(2.75rem, 12vw, 5rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .tete address { font-style: normal; color: var(--encre-douce); }
+    .tete address strong { color: var(--encre); font-weight: 600; }
+    @media (min-width: 40rem) {
+      .tete { grid-template-columns: 1fr auto; align-items: end; padding: 2rem 2rem 1.5rem; }
+      .tete address { text-align: right; }
+    }
+
+    /* ---- Le téléphone, surligné ---- */
+    .appel { padding: 1.5rem 1.25rem 0.5rem; }
+    .appel p { margin: 0 0 0.25rem; font-size: 1.125rem; max-width: 34rem; }
+    .appel a {
+      display: inline-block;
+      font-family: var(--titre);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 11vw, 4rem);
+      line-height: 1.1;
+      text-decoration: none;
+      background: linear-gradient(transparent 12%, var(--feutre) 12% 88%, transparent 88%);
+      padding: 0 0.3rem;
+      margin-left: -0.3rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .appel a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+    @media (min-width: 40rem) { .appel { padding: 2rem 2rem 0.5rem; } }
+
+    /* ---- Les travaux : de vraies cases à cocher ---- */
+    .travaux { padding: 1.5rem 1.25rem 2rem; }
+    @media (min-width: 40rem) { .travaux { padding: 2rem; } }
+    .travaux h2, .venir h2 {
+      font-family: var(--titre);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 2rem;
+      line-height: 1;
+      margin: 0 0 0.25rem;
+    }
+    .travaux > p { margin: 0 0 1rem; color: var(--encre-douce); max-width: 36rem; }
+
+    .cases { list-style: none; margin: 0; padding: 0; }
+    .cases label {
+      display: grid;
+      grid-template-columns: 1.6rem 1fr;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--ligne);
+      cursor: pointer;
+    }
+    .cases input {
+      appearance: none;
+      width: 1.6rem; height: 1.6rem;
+      margin: 0.1rem 0 0;
+      border: 2px solid var(--encre);
+      background: #fff;
+      display: grid; place-content: center;
+      cursor: pointer;
+    }
+    .cases input::after {
+      content: "";
+      width: 0.9rem; height: 0.5rem;
+      border-left: 3px solid var(--bleu);
+      border-bottom: 3px solid var(--bleu);
+      transform: rotate(-45deg) translate(1px, -2px) scale(0);
+      transition: transform 120ms ease-out;
+    }
+    .cases input:checked::after { transform: rotate(-45deg) translate(1px, -2px) scale(1); }
+    .cases b { font-family: var(--titre); font-weight: 600; font-size: 1.4rem; line-height: 1.15; display: block; }
+    .cases b + span { display: block; color: var(--encre-douce); }
+    .cases .saison b { display: inline; background: linear-gradient(transparent 55%, var(--feutre) 55%); }
+
+    .vehicule { display: block; margin: 1.25rem 0 0; }
+    .vehicule span { display: block; font-family: var(--titre); font-weight: 600; font-size: 1.25rem; }
+    .vehicule input {
+      width: 100%;
+      max-width: 26rem;
+      font: inherit;
+      color: var(--encre);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid var(--encre);
+      padding: 0.4rem 0;
+      border-radius: 0;
+    }
+    .vehicule input::placeholder { color: var(--encre-douce); }
+    .vehicule input:focus { outline: none; border-bottom-color: var(--bleu); background: #fff; }
+
+    .envoyer {
+      display: inline-block;
+      margin: 1.5rem 0 0;
+      font-family: var(--titre);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+      color: var(--papier);
+      background: var(--encre);
+      border: 0;
+      padding: 0.85rem 1.4rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .envoyer:hover { background: var(--bleu); }
+    .envoyer__note { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--encre-douce); }
+
+    /* ---- Nous trouver ---- */
+    .venir { border-top: 3px solid var(--encre); padding: 1.5rem 1.25rem 2rem; background: var(--papier); }
+    @media (min-width: 40rem) { .venir { padding: 2rem; } }
+    .venir p { margin: 0 0 0.4rem; }
+    .venir .doux { color: var(--encre-douce); }
+
+    .pied { max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; font-size: 0.9rem; color: var(--encre-douce); }
+    .pied p { margin: 0; }
   </style>
 </head>
 <body>
 
-  <div class="bandeau-maquette">
-    <div class="conteneur">
-      <strong>Maquette proposée par LemanSiteWeb</strong>. Ce n'est pas le site officiel du Garage D. Ducret.
-      Textes repris de votre site actuel, à valider.
-    </div>
+  <div class="maquette">
+    <p><strong>Maquette proposée par LemanSiteWeb</strong>, ce n'est pas le site officiel du Garage D. Ducret. Textes repris de votre site actuel, à valider.</p>
   </div>
 
-  <header class="entete">
-    <div class="conteneur entete__contenu">
-      <a href="#accueil" class="logo">Garage D. Ducret</a>
-      <nav aria-label="Navigation principale">
-        <ul class="nav">
-          <li class="nav__lien"><a href="#services">Services</a></li>
-          <li class="nav__lien"><a href="#venir">Nous trouver</a></li>
-          <li><a href="tel:+41218284344" class="bouton bouton--petit">Appeler</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="fiche">
 
-  <main>
+    <header class="tete">
+      <h1>Garage<br>D. Ducret</h1>
+      <address>
+        <strong>Toutes marques</strong><br>
+        Route du Stand 6<br>
+        1189 Saubraz
+      </address>
+    </header>
 
-    <!-- ===== ACCROCHE ===== -->
-    <section id="accueil" class="accroche">
-      <div class="conteneur">
-        <p class="surtitre">Garage toutes marques · Saubraz</p>
-        <h1>Toutes marques,<br>au pied du Jura.</h1>
-        <p class="accroche__texte">
-          Entretien, réparation et pneus. Véhicule de remplacement gratuit pendant les travaux.
-        </p>
-        <div class="accroche__boutons">
-          <a href="tel:+41218284344" class="bouton">Appeler le garage</a>
-        </div>
-      </div>
-    </section>
+    <main>
 
-    <!-- ===== SAISON : pneus ===== -->
-    <section class="section section--alt">
-      <div class="conteneur">
-        <div class="encadre">
-          <h2>Pneus d'hiver</h2>
-          <p>Toutes marques, à prix attractifs. Demandez-nous une offre.</p>
-          <a href="mailto:ddducret@bluewin.ch?subject=Demande%20d%27offre%20pneus" class="bouton">Demander une offre</a>
-        </div>
-      </div>
-    </section>
+      <!-- ===== LE NUMÉRO, d'abord ===== -->
+      <section class="appel" aria-label="Téléphone">
+        <p>Entretien, réparation, pneus. Pendant les travaux, on vous prête une voiture gratuitement (carburant non compris).</p>
+        <a href="tel:+41218284344">021 828 43 44</a>
+      </section>
 
-    <!-- ===== SERVICES ===== -->
-    <section id="services" class="section">
-      <div class="conteneur">
-        <h2 class="titre-section">Nos services</h2>
-        <ol class="rangs">
-          <li><span class="rangs__num">01</span><h3>Entretien et réparation</h3><p>Toutes marques, avec appareil de diagnostic.</p></li>
-          <li><span class="rangs__num">02</span><h3>Pneus été et hiver</h3><p>Vente et montage.</p></li>
-          <li><span class="rangs__num">03</span><h3>Préparation à l'expertise</h3><p>Votre véhicule prêt pour le contrôle.</p></li>
-          <li><span class="rangs__num">04</span><h3>Climatisation et antipollution</h3><p>Entretien et contrôle.</p></li>
-          <li><span class="rangs__num">05</span><h3>Véhicule de remplacement</h3><p>Gratuit pendant les travaux, carburant non compris.</p></li>
-          <li><span class="rangs__num">06</span><h3>Neuf, occasions, location</h3><p>Toutes marques ; location de véhicules 5 places.</p></li>
-        </ol>
-      </div>
-    </section>
+      <!-- ===== LE BON DE TRAVAUX : cocher, puis envoyer ===== -->
+      <section class="travaux" id="travaux">
+        <h2>Bon de travaux</h2>
+        <p>Cochez ce qu'il faut faire. Le bouton prépare un e-mail au garage avec votre liste.</p>
 
-    <!-- ===== NOUS TROUVER ===== -->
-    <section id="venir" class="section section--alt">
-      <div class="conteneur">
-        <h2 class="titre-section">Nous trouver</h2>
-        <div class="bloc-adresse adresse">
-          <p class="adresse__rue">Route du Stand 6, 1189 Saubraz</p>
-          <span class="a-confirmer">Horaires à compléter</span>
-          <div class="adresse__actions">
-            <a class="bouton bouton--petit" href="tel:+41218284344">021 828 43 44</a>
-            <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+du+Stand+6+1189+Saubraz">Itinéraire</a>
-          </div>
-        </div>
-      </div>
-    </section>
+        <form id="bon">
+          <ul class="cases">
+            <li class="saison"><label><input type="checkbox" name="t" value="Pneus d'hiver (offre)"><span><b>Pneus d'hiver</b><span>Toutes marques, à prix attractifs. Offre sur demande.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Entretien / service"><span><b>Entretien et service</b><span>Toutes marques, selon le carnet du constructeur.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Réparation / diagnostic"><span><b>Réparation</b><span>Panne ou voyant allumé : recherche avec appareil de diagnostic.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Préparation à l'expertise"><span><b>Préparation à l'expertise</b><span>Votre véhicule prêt pour le contrôle.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Climatisation"><span><b>Climatisation</b><span>Entretien et recharge.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Contrôle antipollution"><span><b>Antipollution</b><span>Contrôle des gaz d'échappement.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Véhicule de remplacement"><span><b>Véhicule de remplacement</b><span>Gratuit pendant les travaux, carburant non compris.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Achat voiture neuve ou d'occasion"><span><b>Voiture neuve ou d'occasion</b><span>Toutes marques.</span></span></label></li>
+            <li><label><input type="checkbox" name="t" value="Location véhicule 5 places"><span><b>Location</b><span>Véhicules 5 places.</span></span></label></li>
+          </ul>
 
-  </main>
+          <label class="vehicule">
+            <span>Votre véhicule</span>
+            <input type="text" name="vehicule" placeholder="Marque, modèle, plaque" autocomplete="off">
+          </label>
+
+          <button type="submit" class="envoyer">Envoyer au garage</button>
+          <p class="envoyer__note">Ou appelez le <a href="tel:+41218284344">021 828 43 44</a>.</p>
+        </form>
+      </section>
+
+      <!-- ===== NOUS TROUVER ===== -->
+      <section class="venir" id="venir">
+        <h2>Nous trouver</h2>
+        <p>Route du Stand 6, 1189 Saubraz</p>
+        <p class="doux">Horaires à compléter.</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Route+du+Stand+6+1189+Saubraz">Itinéraire dans Google Maps</a> · <a href="mailto:ddducret@bluewin.ch">ddducret@bluewin.ch</a></p>
+      </section>
+
+    </main>
+  </div>
 
   <footer class="pied">
-    <div class="conteneur">
-      <p class="pied__ligne"><strong>Garage D. Ducret</strong> · Route du Stand 6, 1189 Saubraz</p>
-      <p class="pied__ligne"><a href="tel:+41218284344">021 828 43 44</a> · <a href="mailto:ddducret@bluewin.ch">ddducret@bluewin.ch</a></p>
-      <div class="pied__note">
-        <span>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</span>
-        <a class="signature" href="https://lemansiteweb.github.io/">
-          <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
-            <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
-            <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
-            <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
-          </svg>
-          <span>Site conçu par <strong>LemanSiteWeb</strong></span>
-        </a>
-      </div>
-    </div>
+    <p>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</p>
   </footer>
 
-  <div class="barre-mobile">
-    <a href="tel:+41218284344" class="bouton">Appeler le garage</a>
-  </div>
+  <script>
+    /* Le bon de travaux ouvre la messagerie du visiteur avec un e-mail déjà rempli.
+       Rien n'est envoyé tant que le visiteur ne clique pas lui-même sur « Envoyer ». */
+    document.getElementById("bon").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var choix = Array.prototype.map.call(
+        this.querySelectorAll("input[name=t]:checked"),
+        function (c) { return "- " + c.value; }
+      );
+      var vehicule = this.vehicule.value.trim();
+      var corps = "Bonjour,\n\nVoici ce qu'il faudrait faire :\n" +
+        (choix.length ? choix.join("\n") : "- (à préciser)") +
+        "\n\nVéhicule : " + (vehicule || "(à préciser)") +
+        "\n\nMerci de me recontacter.\n";
+      window.location.href = "mailto:ddducret@bluewin.ch?subject=" +
+        encodeURIComponent("Bon de travaux") + "&body=" + encodeURIComponent(corps);
+    });
+  </script>
 
 </body>
 </html>

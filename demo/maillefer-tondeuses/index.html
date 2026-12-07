@@ -5,130 +5,239 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Maquette de prospection : Google ne doit pas la référencer -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Maillefer Tondeuses — maquette LemanSiteWeb</title>
+  <title>Maillefer Tondeuses : maquette</title>
   <meta name="description" content="Maquette proposée par LemanSiteWeb. Ce n'est pas le site officiel de Maillefer Tondeuses.">
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../polices/polices.css">
-  <link rel="stylesheet" href="../../signature.css">
-  <link rel="stylesheet" href="../demo.css">
+  <meta name="theme-color" content="#e4682a">
   <style>
-    /* Palette de cette maquette : vert forêt, sable, rouge outil */
+    /* Direction : la plaque signalétique rivetée sur la machine.
+       Le haut de page est le capot peint en orange ; la plaque d'aluminium porte
+       le nom, les données et le numéro. Dessous, le carnet d'entretien. */
+
+    /* Polices copiées dans le site (licence SIL OFL), rien chargé chez Google */
+    @font-face { font-family: "Archivo"; src: url("../../polices/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("../../polices/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
     :root {
-      --fond: #f6f5ee;
-      --fond-2: #e8ebdd;
-      --texte: #1f2a1f;
-      --texte-doux: #5a6655;
-      --accent: #2f6b3a;
-      --accent-fonce: #22512b;
-      --sombre: #1a261c;
-      --halo-1: rgba(120, 170, 80, 0.30);
-      --halo-2: rgba(200, 70, 50, 0.18);
+      --capot: #e4682a;        /* peinture orange de la machine */
+      --capot-fonce: #b44a17;
+      --alu: #d5d9d6;          /* plaque d'aluminium */
+      --alu-bord: #8e9590;
+      --tole: #eceeec;         /* fond du bas de page */
+      --encre: #1c211f;        /* gravure et texte */
+      --encre-douce: #48504c;  /* texte secondaire (contraste 7.9:1 sur la tôle) */
+      --titre: "Archivo", "Segoe UI", sans-serif;
+      --donnee: "IBM Plex Mono", Consolas, monospace;
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--tole);
+      color: var(--encre);
+      font-family: var(--titre);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+    a[href^="tel:"] { white-space: nowrap; }
+    ::selection { background: var(--encre); color: var(--capot); }
+    a { color: inherit; text-underline-offset: 0.18em; }
+    :focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+    .page { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ---- Bandeau de maquette ---- */
+    .maquette { background: var(--encre); color: #e8ebe9; font-size: 0.875rem; padding: 0.6rem 0; }
+    .maquette p { margin: 0; }
+
+    /* ---- Le capot orange ---- */
+    .capot { background: var(--capot); padding: 2.5rem 0 3rem; }
+
+    /* ---- La plaque signalétique ---- */
+    .plaque {
+      position: relative;
+      background: var(--alu);
+      border: 2px solid var(--alu-bord);
+      border-radius: 6px;
+      padding: 1.75rem 1.5rem 1.5rem;
+      max-width: 40rem;
+      box-shadow: 0 3px 8px rgba(80, 30, 5, 0.35);
+    }
+    /* quatre rivets, dessinés en CSS */
+    .rivet {
+      position: absolute;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #b9beba;
+      border: 2px solid var(--alu-bord);
+    }
+    .rivet:nth-child(1) { top: 8px; left: 8px; }
+    .rivet:nth-child(2) { top: 8px; right: 8px; }
+    .rivet:nth-child(3) { bottom: 8px; left: 8px; }
+    .rivet:nth-child(4) { bottom: 8px; right: 8px; }
+
+    .plaque h1 {
+      font-weight: 800;
+      font-size: clamp(2.2rem, 9vw, 3.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    .plaque > p { margin: 0 0 1.25rem; font-size: 1.125rem; max-width: 30rem; }
+
+    /* les données gravées : libellé à gauche, valeur à droite */
+    .donnees { margin: 0; border-top: 2px solid var(--encre); }
+    .donnees div {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--alu-bord);
+    }
+    .donnees dt { font-weight: 600; font-size: 0.95rem; }
+    .donnees dd { margin: 0; font-family: var(--donnee); font-weight: 500; font-size: 0.95rem; }
+
+    .appeler {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--encre);
+      color: var(--alu);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 4px;
+    }
+    .appeler span { font-family: var(--donnee); font-weight: 500; white-space: nowrap; display: block; font-size: 1.35rem; }
+    .appeler:hover { background: var(--capot-fonce); color: #fff; }
+
+    @media (min-width: 46rem) {
+      .plaque { padding: 2.25rem 2.5rem 2rem; }
+      .donnees div { grid-template-columns: 10rem 1fr; }
+    }
+
+    /* ---- Le carnet d'entretien ---- */
+    .carnet { padding: 3.5rem 0 1rem; }
+    .carnet h2, .atelier h2 {
+      font-weight: 800;
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      letter-spacing: -0.015em;
+      line-height: 1.05;
+      margin: 0 0 1.25rem;
+    }
+    .lignes { width: 100%; border-collapse: collapse; }
+    .lignes th, .lignes td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid #c4c9c6; }
+    .lignes thead th { font-weight: 600; font-size: 0.95rem; color: var(--encre-douce); border-bottom: 2px solid var(--encre); padding-bottom: 0.5rem; }
+    .lignes tbody th { font-weight: 800; font-size: 1.25rem; width: 30%; }
+    .lignes td { color: var(--encre-douce); }
+
+    /* sur téléphone, chaque ligne du carnet devient un bloc */
+    @media (max-width: 45.99rem) {
+      .lignes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .lignes tr { display: block; padding: 0.9rem 0; border-bottom: 1px solid #c4c9c6; }
+      .lignes th, .lignes td { display: block; border: 0; padding: 0.1rem 0; width: auto; }
+      .lignes tbody th { width: auto; }
+      .lignes td::before { content: attr(data-col) " : "; font-weight: 600; color: var(--encre); }
+    }
+
+    .hiver {
+      margin: 2rem 0 0;
+      padding: 1.25rem 1.5rem;
+      border: 2px solid var(--encre);
+      border-radius: 4px;
+      max-width: 40rem;
+    }
+    .hiver p { margin: 0; }
+    .hiver b { font-size: 1.2rem; }
+
+    /* ---- L'atelier ---- */
+    .atelier { padding: 3rem 0 3.5rem; display: grid; gap: 1rem 3rem; }
+    .atelier p { margin: 0 0 0.6rem; max-width: 34rem; }
+    .atelier .doux { color: var(--encre-douce); }
+    @media (min-width: 46rem) { .atelier { grid-template-columns: 1fr 1fr; } }
+
+    .pied { background: var(--encre); color: #c9cecb; font-size: 0.9rem; padding: 1.5rem 0 2rem; }
+    .pied p { margin: 0 0 0.3rem; }
   </style>
 </head>
 <body>
 
-  <div class="bandeau-maquette">
-    <div class="conteneur">
-      <strong>Maquette proposée par LemanSiteWeb</strong>. Ce n'est pas le site officiel de Maillefer Tondeuses.
-      Textes repris de votre site actuel, à valider.
+  <div class="maquette">
+    <div class="page">
+      <p><strong>Maquette proposée par LemanSiteWeb</strong>, ce n'est pas le site officiel de Maillefer Tondeuses. Textes repris de votre site actuel, à valider.</p>
     </div>
   </div>
 
-  <header class="entete">
-    <div class="conteneur entete__contenu">
-      <a href="#accueil" class="logo">Maillefer Tondeuses</a>
-      <nav aria-label="Navigation principale">
-        <ul class="nav">
-          <li class="nav__lien"><a href="#services">L'atelier</a></li>
-          <li class="nav__lien"><a href="#atelier">Nous trouver</a></li>
-          <li><a href="tel:+41217022228" class="bouton bouton--petit">Appeler</a></li>
-        </ul>
-      </nav>
+  <header class="capot">
+    <div class="page">
+      <div class="plaque">
+        <span class="rivet" aria-hidden="true"></span><span class="rivet" aria-hidden="true"></span><span class="rivet" aria-hidden="true"></span><span class="rivet" aria-hidden="true"></span>
+
+        <h1>Maillefer Tondeuses</h1>
+        <p>Vente, service annuel et dépannage sur site des machines de jardin, de forêt et communales.</p>
+
+        <dl class="donnees">
+          <div><dt>Marques</dt><dd>Toutes</dd></div>
+          <div><dt>En service depuis</dt><dd>1990</dd></div>
+          <div><dt>Atelier</dt><dd>Rte de la Chocolatière 3, 1026 Echandens</dd></div>
+        </dl>
+
+        <a class="appeler" href="tel:+41217022228">Appeler l'atelier <span>021 702 22 28</span></a>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main class="page">
 
-    <!-- ===== ACCROCHE ===== -->
-    <section id="accueil" class="accroche">
-      <div class="conteneur">
-        <p class="surtitre">Machines de jardin et de forêt · Echandens</p>
-        <h1>Vos machines,<br>prêtes pour le printemps.</h1>
-        <p class="accroche__texte">
-          Vente, service et dépannage, toutes marques. Depuis 1990.
-        </p>
-        <div class="accroche__boutons">
-          <a href="tel:+41217022228" class="bouton">Réserver un service</a>
-        </div>
-      </div>
-    </section>
+    <!-- ===== LE CARNET D'ENTRETIEN ===== -->
+    <section class="carnet" id="services">
+      <h2>Le carnet d'entretien</h2>
+      <table class="lignes">
+        <thead>
+          <tr><th scope="col">Service</th><th scope="col">Quand</th><th scope="col">Où</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Service annuel</th>
+            <td data-col="Quand">Une fois par an, idéalement en hiver</td>
+            <td data-col="Où">À l'atelier, quelle que soit la marque</td>
+          </tr>
+          <tr>
+            <th scope="row">Dépannage</th>
+            <td data-col="Quand">Quand la machine ne démarre plus</td>
+            <td data-col="Où">Sur site, chez vous ou sur le chantier</td>
+          </tr>
+          <tr>
+            <th scope="row">Vente</th>
+            <td data-col="Quand">Toute l'année</td>
+            <td data-col="Où">À l'atelier, avec conseil</td>
+          </tr>
+        </tbody>
+      </table>
 
-    <!-- ===== SERVICES ===== -->
-    <section id="services" class="section section--alt">
-      <div class="conteneur">
-        <h2 class="titre-section">L'atelier</h2>
-        <ul class="rangs rangs--simple">
-          <li><h3>Vente</h3><p>Machines de jardin, de forêt et communales, avec conseil.</p></li>
-          <li><h3>Service annuel</h3><p>Révision à l'atelier, quelle que soit la marque.</p></li>
-          <li><h3>Dépannage sur site</h3><p>On vient à vous quand la machine ne peut pas venir.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== SAISON ===== -->
-    <section class="section">
-      <div class="conteneur">
-        <div class="encadre">
-          <h2>Réviser pendant l'hiver</h2>
-          <p>Votre tondeuse repart au printemps, sans attendre la file des beaux jours.</p>
-          <a href="tel:+41217022228" class="bouton">021 702 22 28</a>
-        </div>
+      <div class="hiver">
+        <p><b>Réviser pendant l'hiver.</b> Votre tondeuse repart au printemps, sans attendre la file des beaux jours. <a href="tel:+41217022228">021 702 22 28</a></p>
       </div>
     </section>
 
     <!-- ===== L'ATELIER ===== -->
-    <section id="atelier" class="section section--alt">
-      <div class="conteneur">
-        <h2 class="titre-section">Depuis 1990</h2>
-        <ol class="rangs">
-          <li><span class="rangs__num">1990</span><h3>Premières machines</h3><p>Début de l'activité dans la région, à l'automne.</p></li>
-          <li><span class="rangs__num">1997</span><h3>Echandens</h3><p>Installation dans les locaux de la Route de la Chocolatière.</p></li>
-        </ol>
-        <div class="bloc-adresse adresse" style="margin-top: 32px">
-          <p class="adresse__rue">Route de la Chocolatière 3, 1026 Echandens</p>
-          <span class="a-confirmer">Horaires à compléter</span>
-          <div class="adresse__actions">
-            <a class="bouton bouton--petit" href="tel:+41217022228">Appeler</a>
-            <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+de+la+Chocolati%C3%A8re+3+1026+Echandens">Itinéraire</a>
-          </div>
-        </div>
+    <section class="atelier" id="atelier">
+      <h2>À Echandens depuis 1997</h2>
+      <div>
+        <p>Les premières machines sont passées par nos mains à l'automne 1990. Depuis 1997, l'atelier est à la Route de la Chocolatière.</p>
+        <p class="doux">Horaires à compléter.</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Route+de+la+Chocolati%C3%A8re+3+1026+Echandens">Itinéraire dans Google Maps</a> · <a href="mailto:tomaillefer@bluewin.ch">tomaillefer@bluewin.ch</a></p>
       </div>
     </section>
 
   </main>
 
   <footer class="pied">
-    <div class="conteneur">
-      <p class="pied__ligne"><strong>Maillefer Tondeuses</strong> · Route de la Chocolatière 3, 1026 Echandens</p>
-      <p class="pied__ligne"><a href="tel:+41217022228">021 702 22 28</a> · <a href="mailto:tomaillefer@bluewin.ch">tomaillefer@bluewin.ch</a></p>
-      <div class="pied__note">
-        <span>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</span>
-        <a class="signature" href="https://lemansiteweb.github.io/">
-          <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
-            <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
-            <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
-            <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
-          </svg>
-          <span>Site conçu par <strong>LemanSiteWeb</strong></span>
-        </a>
-      </div>
+    <div class="page">
+      <p>Maillefer Tondeuses, Route de la Chocolatière 3, 1026 Echandens</p>
+      <p>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</p>
     </div>
   </footer>
-
-  <div class="barre-mobile">
-    <a href="tel:+41217022228" class="bouton">Réserver un service</a>
-  </div>
 
 </body>
 </html>
