@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Maquette de prospection : Google ne doit pas la référencer -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Maillefer Tondeuses — maquette LemanSiteWeb</title>
+  <meta name="description" content="Maquette proposée par LemanSiteWeb. Ce n'est pas le site officiel de Maillefer Tondeuses.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../polices/polices.css">
+  <link rel="stylesheet" href="../../signature.css">
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    /* Palette de cette maquette : vert forêt, sable, rouge outil */
+    :root {
+      --fond: #f6f5ee;
+      --fond-2: #e8ebdd;
+      --texte: #1f2a1f;
+      --texte-doux: #5a6655;
+      --accent: #2f6b3a;
+      --accent-fonce: #22512b;
+      --sombre: #1a261c;
+      --halo-1: rgba(120, 170, 80, 0.30);
+      --halo-2: rgba(200, 70, 50, 0.18);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bandeau-maquette">
+    <div class="conteneur">
+      <strong>Maquette proposée par LemanSiteWeb</strong>. Ce n'est pas le site officiel de Maillefer Tondeuses.
+      Textes repris de votre site actuel, à valider.
+    </div>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="#accueil" class="logo">Maillefer Tondeuses</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav">
+          <li class="nav__lien"><a href="#services">Services</a></li>
+          <li class="nav__lien"><a href="#atelier">L'atelier</a></li>
+          <li><a href="tel:+41217022228" class="bouton bouton--petit">Appeler</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCROCHE ===== -->
+    <section id="accueil" class="accroche">
+      <div class="conteneur">
+        <p class="surtitre">Machines de jardin et de forêt · Echandens</p>
+        <h1>Vos machines,<br>prêtes pour le printemps.</h1>
+        <p class="accroche__texte">
+          Vente, service annuel et dépannage sur site, pour toutes les marques de machines
+          de jardin, de forêt et communales. Depuis 1990.
+        </p>
+        <div class="accroche__boutons">
+          <a href="tel:+41217022228" class="bouton">Réserver un service</a>
+          <a href="#services" class="bouton bouton--secondaire">Ce que nous faisons</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="section section--alt">
+      <div class="conteneur">
+        <p class="surtitre">Nos services</p>
+        <h2 class="titre-section">Toutes marques,<br>un seul atelier.</h2>
+        <div class="grille grille--3">
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✿</span>
+            <h3>Vente</h3>
+            <p>Tondeuses et machines de jardin, de forêt et communales, avec conseil personnalisé.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">⚙</span>
+            <h3>Service annuel</h3>
+            <p>Révision de votre machine à l'atelier, quelle que soit sa marque.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">➜</span>
+            <h3>Dépannage sur site</h3>
+            <p>Une machine en panne et trop lourde à déplacer ? On vient à vous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SAISON ===== -->
+    <section class="section">
+      <div class="conteneur">
+        <div class="encadre">
+          <p class="surtitre">Conseil de saison</p>
+          <h2>Le service annuel,<br>avant la première tonte.</h2>
+          <p>
+            Faites réviser votre tondeuse pendant l'hiver : elle repart du premier coup au printemps,
+            sans attendre la file des beaux jours.
+          </p>
+          <a href="tel:+41217022228" class="bouton">021 702 22 28</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== L'ATELIER ===== -->
+    <section id="atelier" class="section section--alt">
+      <div class="conteneur">
+        <p class="surtitre">L'atelier</p>
+        <h2 class="titre-section">Depuis 1990,<br>à Echandens.</h2>
+        <div class="grille grille--2">
+          <article class="carte">
+            <h3>Notre histoire</h3>
+            <ul class="liste">
+              <li>Automne 1990 : début de l'activité dans la région.</li>
+              <li>1997 : installation dans nos locaux de la Route de la Chocolatière.</li>
+              <li>Notre force : le service personnalisé et le travail soigné.</li>
+            </ul>
+          </article>
+          <article class="carte adresse">
+            <h3>Nous trouver</h3>
+            <p class="adresse__rue">Route de la Chocolatière 3, 1026 Echandens</p>
+            <span class="a-confirmer">Horaires à compléter</span>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit" href="tel:+41217022228">Appeler</a>
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+de+la+Chocolati%C3%A8re+3+1026+Echandens">Itinéraire</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="pied__ligne"><strong>Maillefer Tondeuses</strong> · Route de la Chocolatière 3, 1026 Echandens</p>
+      <p class="pied__ligne"><a href="tel:+41217022228">021 702 22 28</a> · <a href="mailto:tomaillefer@bluewin.ch">tomaillefer@bluewin.ch</a></p>
+      <div class="pied__note">
+        <span>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</span>
+        <a class="signature" href="https://lemansiteweb.github.io/">
+          <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+            <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+            <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+            <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+          </svg>
+          <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="barre-mobile">
+    <a href="tel:+41217022228" class="bouton">Réserver un service</a>
+  </div>
+
+</body>
+</html>

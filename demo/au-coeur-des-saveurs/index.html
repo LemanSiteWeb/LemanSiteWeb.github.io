@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Maquette de prospection : Google ne doit pas la référencer -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Au Cœur des Saveurs — maquette LemanSiteWeb</title>
+  <meta name="description" content="Maquette proposée par LemanSiteWeb. Ce n'est pas le site officiel d'Au Cœur des Saveurs.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../polices/polices.css">
+  <link rel="stylesheet" href="../../signature.css">
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    /* Palette de cette maquette : croûte dorée, crème, framboise */
+    :root {
+      --fond: #fbf6ee;
+      --fond-2: #f3e8d6;
+      --texte: #2e231b;
+      --texte-doux: #6e5f52;
+      --accent: #a24a2a;
+      --accent-fonce: #7f3820;
+      --sombre: #2e1f17;
+      --halo-1: rgba(214, 150, 70, 0.30);
+      --halo-2: rgba(190, 60, 90, 0.20);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bandeau-maquette">
+    <div class="conteneur">
+      <strong>Maquette proposée par LemanSiteWeb</strong>. Ce n'est pas le site officiel d'Au Cœur des Saveurs.
+      Textes et horaires repris de votre site actuel, à valider.
+    </div>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="#accueil" class="logo">Au Cœur des Saveurs</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav">
+          <li class="nav__lien"><a href="#produits">Nos produits</a></li>
+          <li class="nav__lien"><a href="#tea-room">Tea-room</a></li>
+          <li><a href="#boutiques" class="bouton bouton--petit">Nos boutiques</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCROCHE ===== -->
+    <section id="accueil" class="accroche">
+      <div class="conteneur">
+        <p class="surtitre">Boulangerie · Pâtisserie · La Côte</p>
+        <h1>Le pain du matin,<br>près de chez vous.</h1>
+        <p class="accroche__texte">
+          Pains, pâtisseries, chocolats et confiseries, travaillés sans relâche
+          par des artisans passionnés. Six boutiques entre le lac et le pied du Jura.
+        </p>
+        <div class="accroche__boutons">
+          <a href="#boutiques" class="bouton">Trouver ma boutique</a>
+          <a href="#produits" class="bouton bouton--secondaire">Voir nos produits</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOUTIQUES : le cœur de la page ===== -->
+    <section id="boutiques" class="section section--alt">
+      <div class="conteneur">
+        <p class="surtitre">Nos boutiques</p>
+        <h2 class="titre-section">Six adresses,<br>mêmes recettes.</h2>
+        <p class="intro-section">
+          Toutes les adresses et tous les horaires au même endroit, lisibles sur téléphone.
+          Un bouton pour appeler, un autre pour l'itinéraire.
+        </p>
+
+        <div class="grille grille--3">
+
+          <article class="carte adresse">
+            <h3>Nyon</h3>
+            <p class="adresse__rue">Rue de la Gare 4, 1260 Nyon</p>
+            <span class="a-confirmer">Horaires à compléter</span>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit" href="tel:+41223612647">Appeler</a>
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Gare+4+1260+Nyon">Itinéraire</a>
+            </div>
+          </article>
+
+          <article class="carte adresse">
+            <h3>Gland · tea-room</h3>
+            <p class="adresse__rue">Nouveaux locaux, 200 m plus haut · adresse à compléter</p>
+            <table class="horaires">
+              <tr><th>Lundi – vendredi</th><td>6 h 00 – 18 h 30</td></tr>
+              <tr><th>Samedi</th><td>6 h 30 – 17 h 00</td></tr>
+              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
+            </table>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit bouton--secondaire" href="#tea-room">Le tea-room</a>
+            </div>
+          </article>
+
+          <article class="carte adresse">
+            <h3>Crassier · tea-room</h3>
+            <p class="adresse__rue">Route de Nyon 1A, 1263 Crassier</p>
+            <table class="horaires">
+              <tr><th>Lundi – vendredi</th><td>6 h 00 – 18 h 30</td></tr>
+              <tr><th>Samedi</th><td>6 h 30 – 17 h 00</td></tr>
+              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
+            </table>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+de+Nyon+1A+1263+Crassier">Itinéraire</a>
+            </div>
+          </article>
+
+          <article class="carte adresse">
+            <h3>Préverenges</h3>
+            <p class="adresse__rue">Route d'Yverdon 19, 1028 Préverenges</p>
+            <table class="horaires">
+              <tr><th>Lundi – vendredi</th><td>6 h 00 – 19 h 00</td></tr>
+              <tr><th>Samedi</th><td>6 h 30 – 17 h 00</td></tr>
+              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
+            </table>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit" href="tel:+41218012562">Appeler</a>
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+d%27Yverdon+19+1028+Pr%C3%A9verenges">Itinéraire</a>
+            </div>
+          </article>
+
+          <article class="carte adresse">
+            <h3>Gimel</h3>
+            <p class="adresse__rue">Rue Billard 13, 1188 Gimel</p>
+            <table class="horaires">
+              <tr><th>Lundi – vendredi</th><td>6 h 30 – 18 h 30</td></tr>
+              <tr><th>Samedi</th><td>7 h 00 – 17 h 00</td></tr>
+              <tr><th>Dimanche</th><td>7 h 00 – 13 h 30</td></tr>
+            </table>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit" href="tel:+41215650465">Appeler</a>
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Rue+Billard+13+1188+Gimel">Itinéraire</a>
+            </div>
+          </article>
+
+          <article class="carte adresse">
+            <h3>Luins</h3>
+            <p class="adresse__rue">Route du Vernay 13, 1184 Luins</p>
+            <table class="horaires">
+              <tr><th>Lundi – vendredi</th><td>6 h 30 – 13 h 00<br>17 h 00 – 19 h 00</td></tr>
+              <tr><th>Samedi</th><td>7 h 00 – 13 h 00</td></tr>
+              <tr><th>Dimanche</th><td>7 h 00 – 12 h 00</td></tr>
+            </table>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit" href="tel:+41223647038">Appeler</a>
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+du+Vernay+13+1184+Luins">Itinéraire</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUITS ===== -->
+    <section id="produits" class="section">
+      <div class="conteneur">
+        <p class="surtitre">Nos produits</p>
+        <h2 class="titre-section">Du four<br>à la vitrine.</h2>
+        <div class="grille grille--3">
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✦</span>
+            <h3>Boulangerie</h3>
+            <p>Pains et viennoiseries, chaque matin dans toutes nos boutiques.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✦</span>
+            <h3>Pâtisseries</h3>
+            <p>Tartes, entremets et douceurs du jour.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✦</span>
+            <h3>Chocolats &amp; confiseries</h3>
+            <p>Faits maison, à offrir ou à garder pour soi.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✦</span>
+            <h3>Service traiteur</h3>
+            <p>Pour vos apéritifs, fêtes et événements : commandez en boutique.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✦</span>
+            <h3>Sans gluten</h3>
+            <p>Une offre quotidienne : pains, muffins et autres gourmandises.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✦</span>
+            <h3>Bûches de Noël</h3>
+            <p>Les bûches de la saison sont à découvrir et à commander dans votre boutique.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEA-ROOM ===== -->
+    <section id="tea-room" class="section section--alt">
+      <div class="conteneur">
+        <div class="encadre">
+          <p class="surtitre">Le tea-room de Gland</p>
+          <h2>Un café le matin,<br>une galette à midi.</h2>
+          <p>
+            Salades, lasagnes, quiches et sandwiches, et surtout des galettes de sarrasin
+            bretonnes et des crêpes sucrées préparées minute par Emily, notre maître crêpière.
+          </p>
+          <a href="#boutiques" class="bouton">Horaires de Gland</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="pied__ligne"><strong>Au Cœur des Saveurs</strong> · Sophie et Daniel Baumgartner, artisans boulangers</p>
+      <p class="pied__ligne"><a href="mailto:info@au-coeur-des-saveurs.ch">info@au-coeur-des-saveurs.ch</a></p>
+      <div class="pied__note">
+        <span>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</span>
+        <a class="signature" href="https://lemansiteweb.github.io/">
+          <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+            <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+            <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+            <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+          </svg>
+          <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sur téléphone : le bouton principal reste sous le pouce -->
+  <div class="barre-mobile">
+    <a href="#boutiques" class="bouton">Trouver ma boutique</a>
+  </div>
+
+</body>
+</html>

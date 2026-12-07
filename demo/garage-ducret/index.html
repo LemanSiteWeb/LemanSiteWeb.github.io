@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Maquette de prospection : Google ne doit pas la référencer -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Garage D. Ducret — maquette LemanSiteWeb</title>
+  <meta name="description" content="Maquette proposée par LemanSiteWeb. Ce n'est pas le site officiel du Garage D. Ducret.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../polices/polices.css">
+  <link rel="stylesheet" href="../../signature.css">
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    /* Palette de cette maquette : anthracite, gris béton, jaune signal */
+    :root {
+      --fond: #f5f5f2;
+      --fond-2: #e9e9e4;
+      --texte: #1d1f22;
+      --texte-doux: #5c6066;
+      --accent: #b0570a;
+      --accent-fonce: #8a4307;
+      --sombre: #1b1e22;
+      --halo-1: rgba(240, 170, 30, 0.30);
+      --halo-2: rgba(70, 90, 110, 0.22);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bandeau-maquette">
+    <div class="conteneur">
+      <strong>Maquette proposée par LemanSiteWeb</strong>. Ce n'est pas le site officiel du Garage D. Ducret.
+      Textes repris de votre site actuel, à valider.
+    </div>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a href="#accueil" class="logo">Garage D. Ducret</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav">
+          <li class="nav__lien"><a href="#services">Services</a></li>
+          <li class="nav__lien"><a href="#venir">Nous trouver</a></li>
+          <li><a href="tel:+41218284344" class="bouton bouton--petit">Appeler</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCROCHE ===== -->
+    <section id="accueil" class="accroche">
+      <div class="conteneur">
+        <p class="surtitre">Garage toutes marques · Saubraz</p>
+        <h1>Toutes marques,<br>au pied du Jura.</h1>
+        <p class="accroche__texte">
+          Entretien, réparation, pneus, expertise et climatisation, pour toutes les marques.
+          Et un véhicule de remplacement gratuit pendant que le vôtre est à l'atelier.
+        </p>
+        <div class="accroche__boutons">
+          <a href="tel:+41218284344" class="bouton">Appeler le garage</a>
+          <a href="#services" class="bouton bouton--secondaire">Nos services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SAISON : pneus ===== -->
+    <section class="section section--alt">
+      <div class="conteneur">
+        <div class="encadre">
+          <p class="surtitre">En ce moment</p>
+          <h2>Pneus d'hiver,<br>c'est la saison.</h2>
+          <p>
+            Pneus été et hiver à prix attractifs, toutes marques.
+            Demandez-nous une offre : on vous répond avec un prix.
+          </p>
+          <a href="mailto:ddducret@bluewin.ch?subject=Demande%20d%27offre%20pneus" class="bouton">Demander une offre</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="section">
+      <div class="conteneur">
+        <p class="surtitre">Nos services</p>
+        <h2 class="titre-section">Tout ce qu'il faut<br>sous un même toit.</h2>
+        <div class="grille grille--3">
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">⚙</span>
+            <h3>Entretien et réparation</h3>
+            <p>Véhicules toutes marques, avec un appareil de diagnostic toutes marques.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">◎</span>
+            <h3>Pneus été / hiver</h3>
+            <p>Vente et montage à prix attractifs.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">✓</span>
+            <h3>Préparation à l'expertise</h3>
+            <p>Votre véhicule prêt pour le contrôle, sans mauvaise surprise.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">❄</span>
+            <h3>Climatisation et antipollution</h3>
+            <p>Service climatisation et contrôle antipollution.</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">⇄</span>
+            <h3>Véhicule de remplacement</h3>
+            <p>Gratuit pendant les travaux (carburant non compris).</p>
+          </article>
+          <article class="carte">
+            <span class="carte__icone" aria-hidden="true">★</span>
+            <h3>Neuf, occasions, location</h3>
+            <p>Voitures neuves et d'occasion toutes marques ; véhicules de location 5 places.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOUS TROUVER ===== -->
+    <section id="venir" class="section section--alt">
+      <div class="conteneur">
+        <p class="surtitre">Nous trouver</p>
+        <h2 class="titre-section">Route du Stand 6,<br>à Saubraz.</h2>
+        <div class="grille grille--2">
+          <article class="carte adresse">
+            <h3>Garage D. Ducret</h3>
+            <p class="adresse__rue">Route du Stand 6, 1189 Saubraz</p>
+            <span class="a-confirmer">Horaires à compléter</span>
+            <div class="adresse__actions">
+              <a class="bouton bouton--petit" href="tel:+41218284344">021 828 43 44</a>
+              <a class="bouton bouton--petit bouton--secondaire" href="https://www.google.com/maps/search/?api=1&query=Route+du+Stand+6+1189+Saubraz">Itinéraire</a>
+            </div>
+          </article>
+          <article class="carte">
+            <h3>Pourquoi les horaires ?</h3>
+            <p>
+              C'est la première chose qu'on cherche avant d'appeler un garage.
+              Ici, ils seraient affichés en grand, et les mêmes sur votre fiche Google.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p class="pied__ligne"><strong>Garage D. Ducret</strong> · Route du Stand 6, 1189 Saubraz</p>
+      <p class="pied__ligne"><a href="tel:+41218284344">021 828 43 44</a> · <a href="mailto:ddducret@bluewin.ch">ddducret@bluewin.ch</a></p>
+      <div class="pied__note">
+        <span>Maquette non officielle, non référencée sur Google, retirée sur simple demande.</span>
+        <a class="signature" href="https://lemansiteweb.github.io/">
+          <svg viewBox="0 0 44 20" aria-hidden="true" focusable="false">
+            <path class="signature__gauche" d="M10 3 L3 10 L10 17"/>
+            <path class="signature__vague" d="M14 10 q2 -4 4 0 t4 0 t4 0 t4 0"/>
+            <path class="signature__droite" d="M34 3 L41 10 L34 17"/>
+          </svg>
+          <span>Site conçu par <strong>LemanSiteWeb</strong></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="barre-mobile">
+    <a href="tel:+41218284344" class="bouton">Appeler le garage</a>
+  </div>
+
+</body>
+</html>

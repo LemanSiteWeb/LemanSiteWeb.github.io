@@ -41,6 +41,14 @@ html {
   scroll-behavior: smooth; /* défilement doux quand on clique sur un lien du menu */
 }
 
+/* Filet de sécurité : rien ne peut dépasser à droite de l'écran, donc la page
+   ne se balance plus de côté sur téléphone. "clip" (et pas "hidden") garde
+   l'en-tête collé en haut (position: sticky) fonctionnel. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: var(--police-texte);
@@ -360,6 +368,12 @@ a {
   margin-top: 24px;
 }
 
+/* Dans une grille, un élément refuse par défaut d'être plus étroit que son contenu.
+   min-width: 0 l'y autorise : sinon le champ Date élargit toute la page sur iPhone. */
+.formulaire > * {
+  min-width: 0;
+}
+
 .champ label {
   display: block;
   margin-bottom: 6px;
@@ -377,6 +391,22 @@ a {
   background: #2a3833;
   color: #f3efe7;
   font: inherit;   /* les champs prennent la même police que la page */
+}
+
+/* Le champ Date sur iPhone (Safari) : sans ces lignes, il garde sa propre largeur
+   minimale, dépasse de sa case et rend la page plus large que l'écran. */
+.champ input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: calc(1.6em + 26px);   /* vide, Safari l'écrase : on garde la hauteur des autres champs */
+}
+
+/* La date choisie s'aligne à gauche, comme le texte des autres champs */
+.champ input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
 }
 
 /* Contour visible quand on clique dans un champ : important pour l'accessibilité */
