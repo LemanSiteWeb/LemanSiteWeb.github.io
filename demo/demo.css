@@ -326,6 +326,42 @@ section[id] { scroll-margin-top: 60px; }
 .encadre .surtitre { color: #fff; opacity: 0.8; }
 .encadre .bouton { background: #fff; color: var(--sombre) !important; border-color: #fff; }
 
+/* Rangées séparées par un filet : remplacent les grilles de cartes
+   (les cartes alignées partout donnent un air « fait par une IA »). */
+.rangs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 44em;
+  border-top: 1px solid color-mix(in srgb, var(--texte) 14%, transparent);
+}
+
+.rangs li {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  gap: 2px 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--texte) 14%, transparent);
+}
+
+.rangs__num {
+  grid-row: span 2;
+  font-family: var(--police-titre);
+  font-size: 1.15rem;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+.rangs h3 { font-size: 1.15rem; margin: 0; }
+.rangs p { margin: 0; color: var(--texte-doux); }
+
+/* Variante sans numéro : le nom à gauche, le détail à droite sur grand écran */
+.rangs--simple li { grid-template-columns: 1fr; }
+
+/* Bloc d'adresse unique, sans carte autour */
+.bloc-adresse { max-width: 34em; }
+.bloc-adresse .adresse__rue { font-size: 1.1rem; color: var(--texte); }
+
 /* Liste à puces sobre */
 .liste {
   list-style: none;
@@ -397,6 +433,7 @@ section[id] { scroll-margin-top: 60px; }
   .section { padding: 80px 0; }
   .encadre { padding: 44px 48px; }
   .barre-mobile { display: none; }
+  .rangs--simple li { grid-template-columns: 14em 1fr; align-items: baseline; }
   .pied__note { flex-direction: row; justify-content: space-between; align-items: center; }
 }
 
